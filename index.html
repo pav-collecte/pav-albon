@@ -140,6 +140,16 @@ font-size: .78rem; font-weight: 600; min-height: 34px; }
   background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
   padding: 16px; display: flex; flex-direction: column; gap: 4px;
 }
+/* Point reconnu par le GPS : carte bien visible (bordure et fond verts, pastille), et
+   une animation + un son à l'arrivée sur un nouveau point. */
+.point.detecte { border: 3px solid var(--ok); background: color-mix(in srgb, var(--ok) 12%, var(--surface)); }
+.point.detecte #state-lbl { align-self: flex-start; background: var(--ok); color: var(--surface); padding: 4px 10px; border-radius: 999px;
+  font-weight: 700; letter-spacing: .04em; }
+.point.detecte #state-lbl::before { content: "✓ "; }
+.point.arrive { animation: arrivee 1.2s ease-out 2; }
+@keyframes arrivee { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 70%, transparent); transform: scale(1); }
+  25% { transform: scale(1.025); } 100% { box-shadow: 0 0 0 22px transparent; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .point.arrive { animation: none; } }
 .point h1 { font-size: 1.45rem; font-weight: 600; margin: 0; text-wrap: balance; line-height: 1.2; }
 .code { font-family: var(--font-mono); font-size: .9rem; color: var(--muted); }
 .gps { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -1362,6 +1372,8 @@ document.addEventListener("click", (e) => {
   else prompt("Coordonnées du point :", texte);
 });
 function rendre() {
+  { const pc = document.querySelector(".point");
+    if (pc) pc.classList.toggle("detecte", !!(courant && gpsSite && courant.code === gpsSite.code)); }
   /* Le relevé n'est pas une liste à finir : un agent passe où il passe. Le
      compteur décrit donc ce qui a été fait, il ne réclame rien. */
   const n = faits.size, ph = vignettes.length;
@@ -1543,7 +1555,11 @@ function majGps() {
   }
   if (choixManuel) { rendre(); return; }
 
-  if (r.statut === "ok") { $("state-lbl").textContent = "Point détecté"; courant = r.site; }
+  if (r.statut === "ok") {
+    $("state-lbl").textContent = "Point détecté";
+    if (dernierDetecte !== r.site.code) { dernierDetecte = r.site.code; arriveeSurPoint(r.site); }
+    courant = r.site;
+  }
   else if (courant) {
     /* Le GPS a perdu le point, mais un point est ouvert à l'écran : on le
        garde. Sans ça, une dérive de quelques mètres transformait le bouton
@@ -1558,6 +1574,33 @@ function majGps() {
   }
   rendre();
 }
+
+/* Arrivée sur un nouveau point reconnu par le GPS : son net (trois notes montantes),
+   vibration et carte qui pulse. Rien si c'est le même point qu'avant (le GPS
+   oscille), ni pendant un choix à la main. */
+let dernierDetecte = null;
+function arriveeSurPoint(site) {
+  const p = document.querySelector(".point");
+  if (p) { p.classList.remove("arrive"); void p.offsetWidth; p.classList.add("arrive"); setTimeout(() => p.classList.remove("arrive"), 2600); }
+  /* Carte hors de l'écran (liste ou bandeau déroulés) : on la ramène en vue. */
+  if (p) { const r = p.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight - 80) p.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  try { if (navigator.vibrate) navigator.vibrate([90, 70, 90, 70, 220]); } catch {}
+  try {
+    if (!AUDIO || document.visibilityState !== "visible") return;
+    const t = AUDIO.currentTime + 0.02;
+    [[784, 0], [988, 0.16], [1318.5, 0.32]].forEach(([f, d], i) => {
+      const o = AUDIO.createOscillator(), g = AUDIO.createGain();
+      o.type = "triangle"; o.frequency.value = f;
+      const fin = i === 2 ? 0.6 : 0.22;
+      g.gain.setValueAtTime(0.0001, t + d);
+      g.gain.exponentialRampToValueAtTime(0.55, t + d + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + d + fin);
+      o.connect(g); g.connect(AUDIO.destination); o.start(t + d); o.stop(t + d + fin + 0.05);
+    });
+  } catch {}
+}
+/* Le navigateur n'autorise le son qu'après un premier geste : on le débloque au premier appui. */
+document.addEventListener("pointerdown", () => { try { debloquerSon(); } catch {} }, { capture: true });
 
 /* ── capture ───────────────────────────────────────────────────────────── */
 /* Il n'y a qu'une seule liste de points, celle de la tournée, et elle est
