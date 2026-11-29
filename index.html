@@ -2233,6 +2233,10 @@ if (it.propre) fd.append("propre", it.propre); // îlot signalé propre par l'ag
       const r = await fetch(ENDPOINT, { method: "POST", body: fd });
       /* Un code refusé ne se répare pas en réessayant : on désarme, on le dit,
          et la photo reste en file — elle partira une fois le code corrigé. */
+      if (r.status === 403) {
+        const t403 = await r.clone().text().catch(() => "");
+        if (/suspendu/i.test(t403)) { dernierEtat = "Accès suspendu par la mairie — les photos restent en attente sur le téléphone"; armer(false); sonEchec(); break; }
+      }
       if (r.status === 401 || r.status === 403) {
         dernierEtat = "Code d'accès refusé — vérifie-le auprès de la mairie";
         armer(false); sonEchec();
@@ -2614,6 +2618,13 @@ async function verifierRole() {
     let j = null; try { j = JSON.parse(brut); } catch {}
     /* Code supprimé ou désactivé depuis la console : le serveur le refuse dès
        l'ouverture. On l'oublie et on demande le nouveau, au lieu de le garder. */
+    /* Agent suspendu par la mairie : on garde son code et on le prévient. */
+    if (r.status === 403 && /suspendu/i.test(brut)) {
+      ADMIN = { code: CODE, admin: false };
+      dernierEtat = "Accès suspendu par la mairie — ton code est gardé, tes photos partiront quand l'accès sera rétabli";
+      try { majFile(); } catch {}
+      return;
+    }
     if (r.status === 401 && /code/i.test(brut)) {
       ADMIN = null; try { localStorage.removeItem("pav-admin"); } catch {}
       poserCode(""); majMode();
