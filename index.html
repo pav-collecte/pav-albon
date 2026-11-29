@@ -945,7 +945,7 @@ async function chargerReferentiel() {
     majDerniers(d);
     const sites = sitesDepuis(d);
     if (!sites.length) return;                         // jamais effacer sur une réponse vide
-    SITES = sites; appliquerValides(d); // points validés ici, pas encore publiés
+    SITES = sites; appliquerValides(d); // points validés ici, pas encore publiés appliquerModifs(d); // îlots modifiés ici (crayon), pas encore publiés
     try { localStorage.setItem("pav-referentiel", JSON.stringify(sites)); } catch {}
     // Le mode démo a pu démarrer avant l'arrivée du référentiel.
     if (demo && !choixManuel && !courant) demarrerDemo("");
@@ -2481,6 +2481,40 @@ if (!navigator.geolocation) {
 }
 rendre();
 chargerConfig().then(chargerReferentiel).then(chargerAVerifier).then(() => verifierRole());
+/* Le référentiel suit les changements faits ailleurs (crayon, console, autre téléphone) :
+   rechargé au retour sur l'appli (téléphone rallumé, appli rouverte) et toutes les 5 min.
+   Une appli installée reste souvent ouverte en arrière-plan : sans cela, un flux supprimé
+   restait affiché jusqu'à la fermeture complète de l'appli. */
+let dernierRef = Date.now();
+const rafraichirRef = () => {
+  if (document.hidden || !navigator.onLine || Date.now() - dernierRef < 30000) return;
+  dernierRef = Date.now();
+  chargerReferentiel().then(chargerAVerifier).catch(() => {});
+};
+document.addEventListener("visibilitychange", rafraichirRef);
+window.addEventListener("focus", rafraichirRef);
+window.addEventListener("pageshow", rafraichirRef);
+setInterval(rafraichirRef, 5 * 60000);
+/* Modification d'un îlot avec le crayon (edition.js) : appliquée tout de suite sur ce téléphone,
+   sans attendre la publication (toutes les 15 min). */
+let MODIFS = {};
+try { MODIFS = JSON.parse(localStorage.getItem("pav-modifs") || "{}") || {}; } catch {}
+/* Gardée jusqu'à ce que donnees.json soit publié après la modification (2 min de marge), 2 h au plus. */
+function appliquerModifs(d) {
+  for (const [code, m] of Object.entries(MODIFS)) {
+    if ((d && d.maj && Date.parse(d.maj) > m.t + 120000) || Date.now() - m.t > 2 * 3600000) { delete MODIFS[code]; continue; }
+    const s = SITES.find(x => x.code === code); if (!s) continue;
+    if (m.nom) s.nom = m.nom;
+    if (m.unites && Object.keys(m.unites).length) s.postes = Object.assign({}, m.unites);
+  }
+  try { localStorage.setItem("pav-modifs", JSON.stringify(MODIFS)); } catch {}
+}
+window.pavMajSite = (code, nom, unites) => {
+  MODIFS[code] = { t: Date.now(), nom: nom || "", unites: unites || null };
+  appliquerModifs(null);
+  try { localStorage.setItem("pav-referentiel", JSON.stringify(SITES)); } catch {}
+  rendre();
+};
 // Les photos du jour sont relues au démarrage : rouvrir la page ne perd rien.
 rechargerVignettes().then(rendre).then(repriseCamera).catch(() => {});
 
