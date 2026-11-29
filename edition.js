@@ -317,9 +317,10 @@ try { var a = JSON.parse(lire("pav-admin") || "null"); return !!(a && a.admin &&
         dire("Enregistrement…");
         return appeler("modifier", champs).then(function (j) {
           p.nom = j.nom || nom; p.u = unites;
+          if (window.pavMajSite) window.pavMajSite(p.code, p.nom, unites);
           if (champs.lat) { p.lat = Number(champs.lat); p.lon = Number(champs.lon); }
           box.innerHTML = '<h3>Îlot ' + esc(p.code) + ' enregistré</h3><p class="sous">' + esc(ch.join(" · ")) + '</p>'
-            + '<p>Le classeur est à jour. La météo et l\'appli de tournée l\'afficheront après la prochaine publication.</p>'
+            + '<p>Le classeur est à jour. Sur ce téléphone, la tournée est déjà à jour ; la météo et les autres téléphones l\'afficheront après la prochaine publication (environ 15 min).</p>'
             + '<div class="act"><button type="button" class="ok">Fermer</button></div>';
           box.querySelector(".ok").onclick = function () { f.remove(); };
         });
