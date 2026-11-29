@@ -3116,9 +3116,11 @@ try { dessiner(document.getElementById('qr'), adresse); } catch {}
     preparer(true); b.hidden = false;
   });
   majBouton();
-  /* Sans fenêtre système (iPhone, Firefox…) : le mode d'emploi s'affiche après quelques secondes. */
+  /* Sans fenêtre système (Firefox…) : le mode d'emploi s'affiche après quelques secondes.
+     iPhone : rien d'automatique au lancement (l'installation ne peut pas s'y faire seule) ;
+     le bouton du bas de page donne le geste à faire. */
   var gereInstall = "onbeforeinstallprompt" in window;
-  if (!installee) setTimeout(function () { if (!invite && (ios || !gereInstall)) montrer(); }, ios ? 4000 : 9000);
+  if (!installee && !ios) setTimeout(function () { if (!invite && !gereInstall) montrer(); }, 9000);
 })();
 </script>
 </body>
