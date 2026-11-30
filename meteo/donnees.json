@@ -1,7 +1,7 @@
 {
  "commune": "Albon",
  "departement": "26",
- "maj": "2026-11-29T17:31:01Z",
+ "maj": "2026-11-30T08:16:01Z",
  "source": "classeur des relevés de Albon",
  "referentiel": [
   {
@@ -5435,6 +5435,26 @@
    "cause": "",
    "confiance": 0.8,
    "texte": "Signalé propre par l'agent. Trois colonnes enterrées grises à dôme et trappe, aucun déchet posé dessus ni visible dans l'ouverture ; seuls des petits détritus épars (papiers, emballages isolés) au sol, aucun sac.",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": ""
+  },
+  {
+   "uuid": "39293c5c-eddb-42aa-b7e7-098d2d3c53f8",
+   "ts": "2026-11-30T08:04:21.324Z",
+   "site": "ALB-01",
+   "flux": "ordures_menageres",
+   "photo": "173AWULOICQWFA-mi1rOG14MK3GEzIEMG",
+   "inaccessible": false,
+   "vues": 4,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 0,
+   "depotSol": false,
+   "sacs": 0,
+   "cause": "",
+   "confiance": 0.6,
+   "texte": "Signalé propre par l'agent. Quatre colonnes semi-enterrées grises alignées, aucun déchet posé sur les dômes ni visible dans les ouvertures ; au sol seulement de petits détritus épars (éclats, bouts de bois, feuilles), aucun sac. Le flux est déduit de la couleur grise et du tambour inox, et l'intérieur n'est pas visible.",
    "personneVisible": false,
    "plaqueLisible": false,
    "agent": ""
