@@ -1,7 +1,7 @@
 {
  "commune": "Albon",
  "departement": "26",
- "maj": "2026-12-01T10:31:03Z",
+ "maj": "2026-12-01T10:46:01Z",
  "source": "classeur des relevés de Albon",
  "referentiel": [
   {
@@ -5618,6 +5618,46 @@
    "personneVisible": false,
    "plaqueLisible": true,
    "agent": "sale"
+  },
+  {
+   "uuid": "e175a352-b791-4c78-b03e-d63f12f5fece",
+   "ts": "2026-12-01T10:35:53.435Z",
+   "site": "ALB-06",
+   "flux": "ordures_menageres",
+   "photo": "1oESBLgvbVKGeB1uFzdd9UzxGblVQdqpN",
+   "inaccessible": false,
+   "vues": 3,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 0,
+   "depotSol": false,
+   "sacs": 0,
+   "cause": "",
+   "confiance": 0.7,
+   "texte": "Signalé propre par l'agent. Trois colonnes semi-enterrées à dôme gris et socle en gravillons lavés, sans aucun déchet posé dessus ni au sol ; intérieur non visible.",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": ""
+  },
+  {
+   "uuid": "e175a352-b791-4c78-b03e-d63f12f5fece",
+   "ts": "2026-12-01T10:35:53.435Z",
+   "site": "ALB-06",
+   "flux": "verre",
+   "photo": "1oESBLgvbVKGeB1uFzdd9UzxGblVQdqpN",
+   "inaccessible": false,
+   "vues": 2,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 0,
+   "depotSol": false,
+   "sacs": 0,
+   "cause": "",
+   "confiance": 0.6,
+   "texte": "Signalé propre par l'agent. Deux grosses colonnes aériennes vert foncé/noire à ouvertures rondes au centre, rien dessus ni au sol ; les deux conteneurs verts à droite sont de flux incertain et non comptés.",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": ""
   }
  ]
 }
