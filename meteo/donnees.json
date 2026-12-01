@@ -1,7 +1,7 @@
 {
  "commune": "Albon",
  "departement": "26",
- "maj": "2026-12-01T10:46:01Z",
+ "maj": "2026-12-01T11:16:29Z",
  "source": "classeur des relevés de Albon",
  "referentiel": [
   {
@@ -197,7 +197,56 @@
    "nbUnites": 1
   }
  ],
- "aVerifier": [],
+ "aVerifier": [
+  {
+   "site": "ALB-09",
+   "nom": "Test",
+   "lat": 45.244464,
+   "lon": 4.844239,
+   "flux": "verre",
+   "nbUnites": 1
+  },
+  {
+   "site": "ALB-09",
+   "nom": "Test",
+   "lat": 45.244464,
+   "lon": 4.844239,
+   "flux": "ordures_menageres",
+   "nbUnites": 1
+  },
+  {
+   "site": "ALB-09",
+   "nom": "Test",
+   "lat": 45.244464,
+   "lon": 4.844239,
+   "flux": "emballages",
+   "nbUnites": 1
+  },
+  {
+   "site": "ALB-09",
+   "nom": "Test",
+   "lat": 45.244464,
+   "lon": 4.844239,
+   "flux": "carton",
+   "nbUnites": 1
+  },
+  {
+   "site": "ALB-09",
+   "nom": "Test",
+   "lat": 45.244464,
+   "lon": 4.844239,
+   "flux": "papier",
+   "nbUnites": 1
+  },
+  {
+   "site": "ALB-09",
+   "nom": "Test",
+   "lat": 45.244464,
+   "lon": 4.844239,
+   "flux": "textile",
+   "nbUnites": 1
+  }
+ ],
  "observations": [
   {
    "uuid": "5e0d5759-6350-4728-a75a-8c3a31ab727b",
