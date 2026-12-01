@@ -2177,6 +2177,7 @@ function poserCode(v) {
   if (l) l.textContent = CODE ? "Code ••••" + CODE.slice(-2) : "Code d'accès";
   // Nouveau code : son rôle est redemandé (différé : la fonction est définie plus bas).
   setTimeout(() => { try { verifierRole(); } catch {} }, 0);
+  setTimeout(() => { try { iosEcranAccueil(); } catch {} }, 0);
 }
 /* Le code gardé sur le téléphone doit être celui de CETTE commune (il porte son préfixe,
    ex. ANDE-…). Sinon — préfixe changé, ou code d'une autre commune resté en mémoire —
@@ -2472,6 +2473,22 @@ lireCodeAdresse();
    le navigateur ne recharge pas la page, seul le « # » change. */
 addEventListener("hashchange", lireCodeAdresse);
 poserCode(CODE);
+/* iPhone : l'appli posée sur l'écran d'accueil a son propre stockage et ne retrouve pas le code
+   lu dans le navigateur. Safari reprend l'adresse affichée quand il n'y a pas de manifeste :
+   on remet donc « #code=… » dans l'adresse et on retire le manifeste, pour que l'icône
+   ouvre l'appli déjà connectée. Ailleurs (Android, ordinateur), rien ne change. */
+const iosEcranAccueil = () => {
+  try {
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (!ios || navigator.standalone === true || !CODE) return;
+    const m = document.querySelector('link[rel="manifest"]'); if (m) m.remove();
+    const u = new URL(location.href), h = new URLSearchParams(u.hash.replace(/^#/, ""));
+    if (h.get("code") === CODE) return;
+    h.set("code", CODE);
+    history.replaceState(null, "", u.pathname + u.search + "#" + h.toString());
+  } catch {}
+};
+iosEcranAccueil();
 
 /* ── démarrage ─────────────────────────────────────────────────────────── */
 /* Le mode démo n'existe que pour un appareil SANS géolocalisation utilisable.
