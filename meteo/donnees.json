@@ -1,7 +1,7 @@
 {
  "commune": "Albon",
  "departement": "26",
- "maj": "2026-11-30T17:46:02Z",
+ "maj": "2026-12-01T10:31:03Z",
  "source": "classeur des relevés de Albon",
  "referentiel": [
   {
@@ -5558,6 +5558,66 @@
    "personneVisible": false,
    "plaqueLisible": false,
    "agent": ""
+  },
+  {
+   "uuid": "a763bca5-fcd9-440e-a154-1c3000e3fa7c",
+   "ts": "2026-12-01T10:21:59.501Z",
+   "site": "ALB-04",
+   "flux": "verre",
+   "photo": "1YViajaBLqdtIytVpKM09Mdl367_hbG9g",
+   "inaccessible": false,
+   "vues": 1,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 0,
+   "depotSol": true,
+   "sacs": 4,
+   "cause": "incivilite",
+   "confiance": 0.85,
+   "texte": "Colonne verte à deux ouvertures rondes, rien posé dessus ; au pied un sac noir et trois cartons/cagettes, déchets étrangers au flux verre. [agent : sale]",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": "sale"
+  },
+  {
+   "uuid": "a763bca5-fcd9-440e-a154-1c3000e3fa7c",
+   "ts": "2026-12-01T10:21:59.501Z",
+   "site": "ALB-04",
+   "flux": "ordures_menageres",
+   "photo": "1YViajaBLqdtIytVpKM09Mdl367_hbG9g",
+   "inaccessible": false,
+   "vues": 1,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 0,
+   "depotSol": false,
+   "sacs": 0,
+   "cause": "",
+   "confiance": 0.7,
+   "texte": "Colonne semi-enterrée à dôme gris avec trappe fermée, rien posé dessus ni au pied immédiat ; seulement quelques petits détritus épars ; une seconde colonne coupée en bord de cadre non comptée. [agent : sale]",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": "sale"
+  },
+  {
+   "uuid": "04d335c1-f0af-4988-88a8-11e1b5e9a4a0",
+   "ts": "2026-12-01T10:22:44.484Z",
+   "site": "ALB-04",
+   "flux": "ordures_menageres",
+   "photo": "",
+   "inaccessible": false,
+   "vues": 2,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 0,
+   "depotSol": true,
+   "sacs": 0,
+   "cause": "",
+   "confiance": 0.5,
+   "texte": "Deux colonnes semi-enterrées à dôme gris sont entièrement visibles (une troisième est coupée à droite), sans déchet posé dessus ni sac à leur pied. Seuls quelques petits détritus épars sont visibles autour. Le tas de pneus à gauche est à distance des colonnes et n'est pas à leur pied. Le flux est supposé d'après la couleur grise, car aucune ouverture n'est lisible ni aucun intérieur visible. [agent : sale]",
+   "personneVisible": false,
+   "plaqueLisible": true,
+   "agent": "sale"
   }
  ]
 }
