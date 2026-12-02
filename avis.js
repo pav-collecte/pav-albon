@@ -70,6 +70,20 @@
   tab.setAttribute("aria-label", "Donner votre avis ou une idée");
   tab.title = "Glisser vers le haut ou le bas pour déplacer · vers la droite pour réduire";
   document.body.appendChild(tab);
+  /* Applis qui ont aussi l'aide (chatbot limité à l'appli) : tournée et agenda. */
+  var AIDE = {
+    collecte: { titre: "Aide sur l'application", intro: "Posez votre question sur la tournée : photos, GPS, code d'accès, envoi…",
+      exemple: "Ex. : mes photos restent en attente, que faire ?", bonjour: "Bonjour ! Je réponds uniquement aux questions sur l'application de tournée. Que se passe-t-il ?",
+      code: "pav-code", app: "collecte" },
+    agenda: { titre: "Aide sur l'agenda", intro: "Posez votre question sur l'agenda : créer ou modifier un événement, salles, abonnement Google ou Outlook, installation, code d'accès…",
+      exemple: "Ex. : comment ajouter l'agenda à mon Google Agenda ?", bonjour: "Bonjour ! Je réponds uniquement aux questions sur l'agenda de la mairie. Que voulez-vous faire ?",
+      code: "pav-agenda-code", app: "agenda" }
+  };
+  var AVEC_AIDE = !!AIDE[PAGE] && !VIA_ENCART;
+  if (PAGE === "agenda" && !VIA_ENCART) {
+    tab.innerHTML = '<span class="ic" aria-hidden="true">💡</span>Aide et avis';
+    tab.setAttribute("aria-label", "Aide sur l'agenda, ou donner votre avis");
+  }
   /* Appli de tournée : l'onglet n'apparaît qu'une fois l'agent rodé, après un certain nombre de
      photos envoyées (config.json : avis.apresEnvois, 10 par défaut ; 0 = tout de suite). */
   var CACHE = false;
@@ -130,6 +144,7 @@
   var CRIT = {
     collecte: [["simplicite", "Simplicité d'utilisation"], ["fiabilite", "Fiabilité (photos bien envoyées, pas de bug)"], ["rapidite", "Rapidité (temps passé par point)"]],
     console: [["simplicite", "Simplicité d'utilisation"], ["fiabilite", "Fiabilité"]],
+    agenda: [["simplicite", "Simplicité d'utilisation"], ["utilite", "Utilité au quotidien (gain de temps, moins d'oublis)"], ["fiabilite", "Fiabilité (événements à jour, synchronisation)"]],
     defaut: [["clarte", "Clarté de la page"], ["utilite", "Utilité"], ["justesse", "Justesse (les notes correspondent à ce qu'on voit sur place)"]]
   };
   /* Premier critère : l'appréciation globale du système, notée avec des cœurs. */
@@ -139,7 +154,7 @@
     var fond = document.createElement("div"); fond.className = "pav-avis-fond";
     fond.innerHTML = '<form class="pav-avis" role="dialog" aria-modal="true" aria-labelledby="pav-avis-t">'
       + '<h3 id="pav-avis-t">Votre avis nous aide</h3>'
-      + '<p>' + ({ collecte: "L'application de relevé est-elle simple à utiliser ?", encart: "L'encart sur le site de la commune est-il clair et utile ?", integrer: "Ces explications pour intégrer l'encart sont-elles simples à suivre ?", console: "La console est-elle simple à utiliser ?" }[PAGE] || "Cette page est-elle claire et utile ?") + '</p>'
+      + '<p>' + ({ collecte: "L'application de relevé est-elle simple à utiliser ?", agenda: "L'agenda de la mairie est-il simple et utile ?", encart: "L'encart sur le site de la commune est-il clair et utile ?", integrer: "Ces explications pour intégrer l'encart sont-elles simples à suivre ?", console: "La console est-elle simple à utiliser ?" }[PAGE] || "Cette page est-elle claire et utile ?") + '</p>'
       + CRITERES.map(function (c) {
         return '<label>' + c[1] + '</label><div class="etoiles' + (c[2] ? ' coeurs' : '') + '" role="radiogroup" data-c="' + c[0] + '" aria-label="' + c[1] + ' : note de 1 à 5">'
           + [1, 2, 3, 4, 5].map(function (i) { return '<button type="button" data-n="' + i + '" role="radio" aria-checked="false" aria-label="' + i + ' sur 5">' + (c[2] ? '♥' : '★') + '</button>'; }).join("") + '</div>';
@@ -189,11 +204,11 @@
   }
   /* Tournée : un appui ouvre l'aide ; une fois l'agent rodé, un choix « Aide » / « Donner mon avis ». */
   tab.addEventListener("click", function () {
-    if (PAGE !== "collecte" || VIA_ENCART) return ouvrir();
+    if (!AVEC_AIDE) return ouvrir();
     if (CACHE) return ouvrirAide();
     var fond = document.createElement("div"); fond.className = "pav-avis-fond";
     fond.innerHTML = '<div class="pav-avis" role="dialog" aria-modal="true"><h3>Que voulez-vous faire ?</h3>'
-      + '<div class="act" style="flex-direction:column"><button type="button" class="ok" data-c="aide">❓ Obtenir de l\'aide sur l\'appli</button>'
+      + '<div class="act" style="flex-direction:column"><button type="button" class="ok" data-c="aide">❓ Obtenir de l\'aide sur ' + (PAGE === "agenda" ? "l\'agenda" : "l\'appli") + '</button>'
       + '<button type="button" class="ok" data-c="avis" style="background:#E08A00">💡 Donner mon avis</button><button type="button" class="non">Fermer</button></div></div>';
     document.body.appendChild(fond);
     fond.addEventListener("click", function (e) { var b = e.target.closest("button"); if (e.target === fond || (b && b.classList.contains("non"))) { fond.remove(); return; }
@@ -207,16 +222,18 @@
     return "https://n8n.srv1040760.hstgr.cloud/webhook/pav-aide";
   }
   function ouvrirAide() {
+    var A = AIDE[PAGE] || AIDE.collecte;
     var fond = document.createElement("div"); fond.className = "pav-avis-fond";
     fond.innerHTML = '<form class="pav-avis pav-aide" role="dialog" aria-modal="true" aria-labelledby="pav-aide-t">'
-      + '<h3 id="pav-aide-t">Aide sur l\'application</h3><p>Posez votre question sur la tournée : photos, GPS, code d\'accès, envoi…</p>'
+      + '<h3 id="pav-aide-t"></h3><p class="pav-aide-intro"></p>'
       + '<div class="pav-aide-fil" aria-live="polite"></div>'
-      + '<textarea id="pav-aide-q" maxlength="600" placeholder="Ex. : mes photos restent en attente, que faire ?" style="min-height:64px"></textarea>'
+      + '<textarea id="pav-aide-q" maxlength="600" style="min-height:64px"></textarea>'
       + '<div class="msg"></div><div class="act"><button type="button" class="non">Fermer</button><button type="submit" class="ok">Envoyer</button></div></form>';
     document.body.appendChild(fond);
     var f = fond.querySelector("form"), fil = fond.querySelector(".pav-aide-fil"), q = fond.querySelector("#pav-aide-q"), m = fond.querySelector(".msg"), ok = fond.querySelector(".ok");
+    fond.querySelector("#pav-aide-t").textContent = A.titre; fond.querySelector(".pav-aide-intro").textContent = A.intro; q.placeholder = A.exemple;
     function bulle(t, qui) { var d = document.createElement("div"); d.className = "pav-aide-b " + qui; d.textContent = t; fil.appendChild(d); fil.scrollTop = fil.scrollHeight; return d; }
-    if (!AIDE_HIST.length) bulle("Bonjour ! Je réponds uniquement aux questions sur l'application de tournée. Que se passe-t-il ?", "ia");
+    if (!AIDE_HIST.length) bulle(A.bonjour, "ia");
     AIDE_HIST.forEach(function (x) { bulle(x.content, x.role === "user" ? "moi" : "ia"); });
     function fermer() { fond.remove(); tab.focus(); }
     fond.addEventListener("click", function (e) { if (e.target === fond) fermer(); });
@@ -229,7 +246,7 @@
       bulle(t, "moi"); q.value = ""; m.textContent = ""; ok.disabled = true;
       var att = bulle("…", "ia attente");
       fetch(urlAide(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
-        commune: (cfg && cfg.commune && cfg.commune.nom) || commune || "", code: lire("pav-code") || "",
+        commune: (cfg && cfg.commune && cfg.commune.nom) || commune || "", code: lire(A.code) || "", app: A.app,
         version: (document.getElementById("ver") || {}).textContent || "", question: t, historique: AIDE_HIST.slice(-8) }) })
         .then(function (r) { return r.json(); })
         .then(function (j) {
@@ -246,7 +263,8 @@
 
   /* Nouvelle version de l'application (version.json, écrit à chaque diffusion) :
      un bandeau propose de mettre à jour. Vérifié chaque minute et au retour sur l'appli. */
-  if (PAGE !== "console" && !window.__pavMaj) {
+  /* (L'agenda a son propre bandeau de mise à jour.) */
+  if (PAGE !== "console" && PAGE !== "agenda" && !window.__pavMaj) {
     window.__pavMaj = true;
     var versionVue = null, bandeau = false;
     var lireVersion = function () {
