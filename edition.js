@@ -275,7 +275,13 @@ try { var a = JSON.parse(lire("pav-admin") || "null"); return !!(a && a.admin &&
       ENVOI = true;
       box.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
       dire("Retrait en cours…");
-      appeler("retirer", { site_code: p.code }).then(function () {
+      var rb = box.querySelector('.retrait [data-r="oui"]'); if (rb) rb.textContent = "Retrait en cours…";
+      /* Déjà retiré (autre essai, autre téléphone, console) : le serveur ne le trouve plus actif.
+         C'est le résultat voulu : on l'oublie ici aussi au lieu d'afficher une erreur. */
+      appeler("retirer", { site_code: p.code }).catch(function (er) {
+        if (/introuvable|déjà retiré|supprimé depuis la console/i.test(String(er && er.message || ""))) return null;
+        throw er;
+      }).then(function () {
         oublierLocal(p.code);
         box.innerHTML = '<h3>Point ' + esc(p.code) + ' retiré</h3><p class="sous">' + esc(p.nom) + '</p>'
           + '<p>Il n\'apparaît plus sur ce téléphone. La météo et les autres téléphones suivront à la prochaine publication (15 min au plus).</p>'
@@ -283,6 +289,10 @@ try { var a = JSON.parse(lire("pav-admin") || "null"); return !!(a && a.admin &&
         box.querySelector(".ok").onclick = function () { f.remove(); };
       }).catch(function (er) {
         dire(er.message || "Retrait impossible.", "err");
+        /* Message aussi à côté du bouton « Oui, retirer » (celui du haut peut être hors de l'écran). */
+        var r = box.querySelector(".retrait");
+        if (r) { var m = r.querySelector(".msg-r") || r.appendChild(Object.assign(document.createElement("p"), { className: "msg err msg-r" })); m.textContent = er.message || "Retrait impossible."; m.scrollIntoView({ block: "nearest" }); }
+        if (rb) rb.textContent = "Oui, retirer";
         box.querySelectorAll("button").forEach(function (b) { b.disabled = false; });
       }).then(function () { ENVOI = false; });
     }
