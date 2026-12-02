@@ -2732,7 +2732,7 @@ function appliquerValides(d) {
       : !((d.aVerifier || []).some(r => String(r.site) === code)));
     if (reflete || Date.now() - v.t > 48 * 3600000) { delete VALIDES[code]; continue; }
     A_VERIFIER = A_VERIFIER.filter(x => x.code !== code);
-    if (v.site && !SITES.some(s => s.code === code)) SITES.push(v.site);
+    if (v.site && !SITES.some(s => s.code === code) && !(typeof RETIRES === "object" && RETIRES[code])) SITES.push(v.site);
   }
   sauverValides();
 }
