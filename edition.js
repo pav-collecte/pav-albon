@@ -165,6 +165,7 @@ try { var a = JSON.parse(lire("pav-admin") || "null"); return !!(a && a.admin &&
     try { return vignettes.filter(function (v) { return v.site_code === code && !v.envoye; }).map(function (v) { return v.uuid; }); } catch (e) { return []; }
   }
   function oublierLocal(code) {
+    try { if (typeof window.pavRetire === "function") window.pavRetire(code); } catch (e) {}
     var att = photosEnAttente(code);
     try { if (att.length && typeof supprimerPhotos === "function") supprimerPhotos(att); } catch (e) {}
     try { var i = SITES.findIndex(function (s) { return s.code === code; }); if (i >= 0) SITES.splice(i, 1); } catch (e) {}
