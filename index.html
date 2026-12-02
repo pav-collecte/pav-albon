@@ -543,10 +543,16 @@ et « Envoyer » juste dessous, sous le même pouce. */
   .av-ko { appearance: none; cursor: pointer; min-height: 46px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: 500 .95rem var(--font-ui); }
   .av-ok:disabled, .av-ko:disabled { opacity: .5; }
   /* Arrivée devant un point à vérifier (administrateur) : proposition d'ouvrir sa fiche. */
-  /* Fixée en bas de l'écran : le bloc des points à vérifier est souvent plus bas dans la page. */
-  .av-prop { position: fixed; left: 10px; right: 10px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 60; max-width: 480px; margin: 0 auto;
-    background: var(--surface); border: 2px solid var(--ok); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+  /* Au centre de l'écran, le reste assombri : impossible de la manquer en arrivant devant le point. */
+  .av-prop { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: calc(100% - 28px); z-index: 60; max-width: 440px;
+    background: var(--surface); border: 3px solid var(--ok); border-radius: 18px; padding: 18px 16px 14px; display: flex; flex-direction: column; gap: 12px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.35); animation: avProp .35s ease-out; }
+  .av-prop p { font-size: 1.05rem !important; line-height: 1.4; }
+  .av-prop .av-pb button { padding-block: 14px; font-size: 1.05rem; }
+  @keyframes avProp { from { transform: translate(-50%, -46%) scale(.94); opacity: 0; } to { transform: translate(-50%, -50%); opacity: 1; } }
   .av-prop[hidden] { display: none; }
+  #av-voile { position: fixed; inset: 0; z-index: 59; background: rgba(0,0,0,.45); }
+  #av-voile[hidden] { display: none; }
   .av-prop p { margin: 0; font-size: .95rem; color: var(--ink); }
   .av-prop .av-pb { display: flex; gap: 8px; }
   .av-prop .av-pb button { flex: 1; margin: 0; }
@@ -1616,6 +1622,10 @@ function arriveeSurPoint(site) {
   /* Carte hors de l'écran (liste ou bandeau déroulés) : on la ramène en vue. */
   if (p) { const r = p.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight - 80) p.scrollIntoView({ behavior: "smooth", block: "center" }); }
   try { if (navigator.vibrate) navigator.vibrate([90, 70, 90, 70, 220]); } catch {}
+  carillon();
+}
+/* Le « ding dong » d'arrivée sur un point (aussi joué quand un point à vérifier est proposé). */
+function carillon() {
   try {
     if (!AUDIO || document.visibilityState !== "visible") return;
     const t = AUDIO.currentTime + 0.02;
@@ -2798,6 +2808,13 @@ function avOuvrir(code) {
 }
 function avProposer(ici) {
   const box = $("averif-prop"); if (!box) return;
+  /* Sortie du bloc des points à vérifier : posée sur la page, elle s'affiche au centre, fond assombri, sans être rognée. */
+  if (box.parentNode !== document.body) {
+    document.body.appendChild(box);
+    /* Fond assombri derrière la proposition, affiché et masqué avec elle. */
+    const v = document.createElement("div"); v.id = "av-voile"; v.hidden = box.hidden; document.body.insertBefore(v, box);
+    new MutationObserver(() => { v.hidden = box.hidden; }).observe(box, { attributes: true, attributeFilter: ["hidden"] });
+  }
   /* Rien à proposer : pas de point ici, une fiche déjà ouverte, un envoi en cours,
      ou ce point déjà proposé (ou ouvert) depuis l'ouverture de l'appli. */
   if (!ici || averifOuvert || averifEnvoi || (AV_VUS.has(ici.code) && AV_PROP !== ici.code)) {
@@ -2805,12 +2822,13 @@ function avProposer(ici) {
     return;
   }
   /* Ouverture directe : différée, pour ne pas relancer le rendu en plein rendu. */
-  if (AV_AUTO === "ouvrir") { avVu(ici.code); box.hidden = true; const c = ici.code; setTimeout(() => { if (!averifOuvert && A_VERIFIER.some(x => x.code === c)) avOuvrir(c); }, 0); return; }
+  if (AV_AUTO === "ouvrir") { avVu(ici.code); box.hidden = true; carillon(); const c = ici.code; setTimeout(() => { if (!averifOuvert && A_VERIFIER.some(x => x.code === c)) avOuvrir(c); }, 0); return; }
   if (AV_PROP !== ici.code) {
     AV_PROP = ici.code; avVu(ici.code);
     $("averif-prop-t").innerHTML = `Tu es devant <b>${esc(ici.nom)}</b>, point pas encore validé. Ouvrir sa fiche pour le vérifier et mettre à jour ses caractéristiques ?`;
     $("averif-prop-auto").checked = false;
-    try { navigator.vibrate && navigator.vibrate(80); } catch {}
+    try { navigator.vibrate && navigator.vibrate([90, 70, 90, 70, 220]); } catch {}
+    carillon();
   }
   box.hidden = false;
 }
