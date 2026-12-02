@@ -195,7 +195,7 @@ try { var a = JSON.parse(lire("pav-admin") || "null"); return !!(a && a.admin &&
         ENVOI = true; box.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
         appeler("retirer", { site_code: s.code }).then(function () { return "retiré de la tournée"; }, function (er) {
           var m = String(er && er.message || "");
-          if (/introuvable|déjà retiré/i.test(m)) return "inconnu du serveur : oublié par ce téléphone";
+          if (/introuvable|déjà retiré|supprimé depuis la console/i.test(m)) return "déjà retiré du serveur : oublié par ce téléphone";
           throw er;
         }).then(function (quoi) {
           oublierLocal(s.code);
