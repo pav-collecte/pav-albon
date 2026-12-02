@@ -140,7 +140,11 @@ try { var a = JSON.parse(lire("pav-admin") || "null"); return !!(a && a.admin &&
         var val = {}; try { val = JSON.parse(lire("pav-valides") || "{}") || {}; } catch (e) {}
         if (loc && val[c] && val[c].site) { p = { code: c, nom: String(loc.nom || c), lat: Number(loc.lat), lon: Number(loc.lon), u: Object.assign({}, loc.postes || {}) }; }
         else if (loc) { pointLocal(f, loc, false, false); return; } }
-      if (!p) { f.querySelector(".pav-ed").innerHTML = '<h3>Îlot ' + esc(c) + '</h3><p class="sous">Introuvable dans le référentiel publié.</p><div class="act"><button type="button" class="non">Fermer</button></div>'; f.querySelector(".non").onclick = function () { f.remove(); }; return; }
+      /* Introuvable partout (déjà retiré du serveur) mais encore affiché ici : on propose de l'oublier sur ce téléphone. */
+      if (!p) { f.querySelector(".pav-ed").innerHTML = '<h3>Îlot ' + esc(c) + '</h3><p class="sous">Il n\'est plus dans la liste publiée : il a été retiré du serveur.</p><div class="act"><button type="button" class="non">Fermer</button><button type="button" class="conf">Le retirer de ce téléphone</button></div>';
+        f.querySelector(".non").onclick = function () { f.remove(); };
+        f.querySelector(".conf").onclick = function () { oublierLocal(c); f.querySelector(".pav-ed").innerHTML = '<h3>Îlot ' + esc(c) + ' retiré</h3><p class="sous">Il n\'apparaît plus sur ce téléphone.</p><div class="act"><button type="button" class="ok">Fermer</button></div>'; f.querySelector(".ok").onclick = function () { f.remove(); }; };
+        return; }
       formulaire(f, p);
     });
   }

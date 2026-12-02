@@ -1412,6 +1412,7 @@ document.addEventListener("click", (e) => {
   else prompt("Coordonnées du point :", texte);
 });
 function rendre() {
+  if (courant && typeof RETIRES === "object" && RETIRES[courant.code]) { courant = null; choixManuel = false; }
   { const pc = document.querySelector(".point");
     if (pc) pc.classList.toggle("detecte", !!(courant && gpsSite && courant.code === gpsSite.code)); }
   /* Le relevé n'est pas une liste à finir : un agent passe où il passe. Le
@@ -2649,7 +2650,11 @@ window.pavRetire = code => {
   A_VERIFIER = A_VERIFIER.filter(x => x.code !== code); sauverAVerifier();
   if (AV_PROP === code) AV_PROP = null;
   if (averifOuvert === code) averifOuvert = null;
-  try { rendreAVerifier(true); } catch {}
+  /* Le point affiché (choisi ou reconnu par le GPS) est gardé à part de la liste : on le lâche aussi. */
+  const i = SITES.findIndex(x => x.code === code); if (i >= 0) SITES.splice(i, 1);
+  if (courant && courant.code === code) { courant = null; choixManuel = false; }
+  if (gpsSite && gpsSite.code === code) gpsSite = null;
+  try { rendreAVerifier(true); rendre(); } catch {}
 };
 let averifOuvert = null, averifEnvoi = false;
 /* Rôle du code d'accès. Seul un « administrateur terrain » (réglé dans la
@@ -3178,7 +3183,7 @@ try { dessiner(document.getElementById('qr'), adresse); } catch {}
 </script>
 
 <script src="avis.js" data-page="collecte" defer></script>
-<script src="edition.js?v=20261202b" data-cartes="#round li:not(.vgs)" defer></script>
+<script src="edition.js?v=20261202c" data-cartes="#round li:not(.vgs)" defer></script>
 <script>
 /* Installation sur l'écran d'accueil, proposée automatiquement tant que l'appli est ouverte
    dans le navigateur. Android / Chrome : la fenêtre d'installation du système. iPhone : le
