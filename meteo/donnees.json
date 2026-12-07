@@ -1,7 +1,7 @@
 {
  "commune": "Albon",
  "departement": "26",
- "maj": "2026-12-07T08:00:46Z",
+ "maj": "2026-12-07T19:30:46Z",
  "source": "classeur des relevés de Albon",
  "referentiel": [
   {
@@ -6055,6 +6055,26 @@
    "cause": "",
    "confiance": 0.7,
    "texte": "Signalé propre par l'agent. Deux colonnes grises semi-enterrées à dôme et trappe fermée, rien posé dessus ni sac au pied ; vue extérieure sans accès à l'intérieur, photo prise dans le brouillard ; le bac vert à roulettes au fond n'a pas été attribué à un flux.",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": ""
+  },
+  {
+   "uuid": "d0386ec0-6d98-4ad9-9040-d0fc966ebed0",
+   "ts": "2026-12-05T06:39:41.000Z",
+   "site": "ALB-06",
+   "flux": "ordures_menageres",
+   "photo": "1zqAzeSwKCh_qbYnTyBgl8xtagR8MbmJi",
+   "inaccessible": false,
+   "vues": 3,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 0,
+   "depotSol": false,
+   "sacs": 0,
+   "cause": "",
+   "confiance": 0.6,
+   "texte": "Trois colonnes semi-enterrées grises à trappe inox, vues de l'extérieur, sans déchet posé dessus ni sac au sol ; photo floue prise au crépuscule, flux déduit de la couleur grise et du nombre de colonnes attendu.",
    "personneVisible": false,
    "plaqueLisible": false,
    "agent": ""
