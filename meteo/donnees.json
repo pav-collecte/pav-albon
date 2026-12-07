@@ -1,7 +1,7 @@
 {
  "commune": "Albon",
  "departement": "26",
- "maj": "2026-12-04T08:16:02Z",
+ "maj": "2026-12-07T08:00:46Z",
  "source": "classeur des relevés de Albon",
  "referentiel": [
   {
@@ -6058,6 +6058,26 @@
    "personneVisible": false,
    "plaqueLisible": false,
    "agent": ""
+  },
+  {
+   "uuid": "63ada4dc-86e2-4dd0-977c-d28f3e2e29c3",
+   "ts": "2026-12-07T07:41:09.980Z",
+   "site": "ALB-01",
+   "flux": "ordures_menageres",
+   "photo": "1Z4IhdKIPdVfDty_oyndm38298rnywbx1",
+   "inaccessible": false,
+   "vues": 1,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 1,
+   "depotSol": false,
+   "sacs": 0,
+   "cause": "",
+   "confiance": 0.7,
+   "texte": "Une colonne enterrée à tambour inox, étiquetée « Ordures ménagères », vue de l'extérieur : rien posé sur le couvercle ni sur le tambour, aucun dépôt au sol, mais l'intérieur n'est pas visible (cadrage serré sur le tambour fermé). [agent : plein]",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": "plein"
   }
  ]
 }
