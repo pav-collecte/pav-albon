@@ -682,6 +682,13 @@ et « Envoyer » juste dessous, sous le même pouce. */
 
   
 
+  <!-- Podium des releveurs : seulement pour les agents « Jeu podium » (case cochée dans la console). -->
+  <button type="button" class="podium-b" style="margin-top:0" id="podium-b" hidden>
+    <span class="pd-ic" aria-hidden="true">🏆</span>
+    <span class="pd-t"><b id="podium-rang">Podium</b><small id="podium-sous">Classement du mois</small></span>
+    <span class="pd-pts" id="podium-pts"></span>
+  </button>
+
   <!-- Points sans photo depuis alerteJours (config.json) : calculé à partir des
      observations de donnees.json. Masqué quand tout est à jour. -->
 <div class="retard" id="retard" role="alert" hidden>
@@ -763,13 +770,6 @@ fois confirmés sur place par un agent. Masqué quand il n'y en a pas. -->
   <div class="flash" id="flash" hidden>
     <div class="t"><strong id="flash-t"></strong><span id="flash-s"></span></div>
   </div>
-
-  <!-- Podium des releveurs : seulement pour les agents « Jeu podium » (case cochée dans la console). -->
-  <button type="button" class="podium-b" id="podium-b" hidden>
-    <span class="pd-ic" aria-hidden="true">🏆</span>
-    <span class="pd-t"><b id="podium-rang">Podium</b><small id="podium-sous">Classement du mois</small></span>
-    <span class="pd-pts" id="podium-pts"></span>
-  </button>
 
   <div>
     <button type="button" class="rd-tg eyebrow" id="round-tg" aria-expanded="true"><span id="round-t">Points de collecte — appuie pour en choisir un</span><span class="rd-ch" id="round-ch"></span></button>
