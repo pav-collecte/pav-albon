@@ -494,6 +494,12 @@ et « Envoyer » juste dessous, sous le même pouce. */
   display: flex; flex-direction: column; gap: 13px;
   max-height: 100%; overflow: auto;
 }
+.journal-l { display: flex; flex-direction: column; gap: 4px; font-size: .92rem; }
+.journal-l h3 { margin: 10px 0 2px; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted, #6b6b6b); }
+.journal-l .jl { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 8px; background: rgba(46,125,50,.08); }
+.journal-l .jl b { flex: 1; font-weight: 600; }
+.journal-l .jl span { font-variant-numeric: tabular-nums; opacity: .75; font-size: .85rem; }
+.journal-l .jl.att { background: rgba(198,40,40,.10); }
 .sheet-c h2 {
   font-family: var(--font-label); text-transform: uppercase;
   letter-spacing: .07em; font-size: 1.05rem; margin: 0;
@@ -757,6 +763,11 @@ fois confirmés sur place par un agent. Masqué quand il n'y en a pas. -->
   <div class="pied-actions">
   <!-- Import depuis la galerie : rarement utilisé, donc en pied de page avec les autres
        actions occasionnelles. Le panneau des photos à placer, lui, reste près des points. -->
+  <!-- Journal des envois : ce qui est vraiment parti, point par point (10 derniers jours). -->
+  <button type="button" class="share-l" id="journal-b">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M16 5h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2"/><path d="m9 13 2 2 4-4"/></svg>
+    <span>Mes derniers envois</span>
+  </button>
   <button type="button" class="share-l" id="galerie">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
     <span>Importer depuis la galerie</span>
@@ -802,6 +813,14 @@ fois confirmés sur place par un agent. Masqué quand il n'y en a pas. -->
   <img src="icon-192.png" alt="">
   <div class="inst-t"><b id="inst-b">Installer l'appli sur ton téléphone</b><span id="inst-txt">Une icône sur l'écran d'accueil : l'appli s'ouvre en plein écran, comme une vraie application.</span>
     <div class="inst-a"><button type="button" class="inst-ok" id="inst-ok">Installer</button><button type="button" class="inst-non" id="inst-non">Plus tard</button></div></div>
+</div>
+<div class="sheet" id="journal-s" hidden>
+  <div class="sheet-c" role="dialog" aria-modal="true" aria-labelledby="journal-t" style="text-align:left">
+    <h2 id="journal-t" style="text-align:center">Mes derniers envois</h2>
+    <p class="sheet-h" style="text-align:center">Les photos bien arrivées sur le serveur, point par point. Un point qui manque ici n'est pas parti.</p>
+    <div id="journal-l" class="journal-l"></div>
+    <div class="sheet-a"><button type="button" class="q-btn" id="journal-x">Fermer</button></div>
+  </div>
 </div>
 <div class="sheet" id="code-s" hidden>
   <div class="sheet-c" role="dialog" aria-modal="true" aria-labelledby="code-t">
@@ -1167,6 +1186,38 @@ async function noterEnvoyee(it) {
   d.items = d.items.filter(x => x.uuid !== it.uuid);
   d.items.push(Object.assign({}, it, { envoyeLe: new Date().toISOString() }));
   await cfgPut(CLE_DERNIER, d);
+  await noterJournal(it);
+}
+/* Journal des envois (10 derniers jours, 200 lignes au plus) : la preuve, côté
+   téléphone, de ce qui est vraiment arrivé au serveur. Le service worker y écrit aussi. */
+const CLE_JOURNAL = "journal-envois";
+async function noterJournal(it) {
+  try {
+    const lim = Date.now() - 10 * 864e5;
+    const j = ((await cfgGet(CLE_JOURNAL)) || []).filter(x => x.uuid !== it.uuid && Date.parse(x.t) > lim);
+    j.push({ uuid: it.uuid, code: it.site_code, h: it.horodatage || "", t: new Date().toISOString() });
+    await cfgPut(CLE_JOURNAL, j.slice(-200));
+  } catch {}
+}
+async function ouvrirJournal() {
+  const j = ((await cfgGet(CLE_JOURNAL)) || []).slice().sort((a, b) => (a.t < b.t ? 1 : -1));
+  const att = await qAll();
+  const nom = c => { const s = SITES.find(y => y.code === c); return s ? s.nom : c; };
+  const hh = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); };
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let h = "";
+  if (att.length) {
+    h += `<h3>📵 Pas encore parties</h3>` + att.map(x => `<div class="jl att"><b>${esc(nom(x.site_code))}</b><span>photo de ${hh(x.horodatage)}</span></div>`).join("");
+  }
+  let jour = "";
+  j.forEach(x => {
+    const d = new Date(x.t), jj = d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+    if (jj !== jour) { jour = jj; h += `<h3>${esc(jj)}</h3>`; }
+    h += `<div class="jl"><b>✓ ${esc(nom(x.code))}</b><span>${x.h ? "photo " + hh(x.h) + " · " : ""}reçue ${hh(x.t)}</span></div>`;
+  });
+  if (!h) h = `<p class="sheet-h" style="text-align:center">Aucun envoi sur ce téléphone ces 10 derniers jours.</p>`;
+  $("journal-l").innerHTML = h;
+  $("journal-s").hidden = false;
 }
 async function qVider(){ try { const d=await idb(); await new Promise((ok,ko)=>{const t=d.transaction(ST,"readwrite");t.objectStore(ST).clear();t.oncomplete=ok;t.onerror=()=>ko(t.error);}); } catch {} memoire = []; }
 async function qGet(k){ try { const d=await idb(); return await new Promise((ok,ko)=>{const q=d.transaction(ST,"readonly").objectStore(ST).get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error);}); } catch { return memoire.find(x=>x.uuid===k); } }
@@ -2450,6 +2501,9 @@ async function majAnnul() {
     + (navigator.onLine ? "" : " · hors ligne");
   b.disabled = envoiEnCours || !navigator.onLine;
 }
+$("journal-b").addEventListener("click", ouvrirJournal);
+$("journal-x").addEventListener("click", () => { $("journal-s").hidden = true; });
+$("journal-s").addEventListener("click", e => { if (e.target.id === "journal-s") $("journal-s").hidden = true; });
 $("q-annul").addEventListener("click", async () => {
   if (!DERNIER || envoiEnCours) return;
   const items = DERNIER.items;
