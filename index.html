@@ -619,6 +619,44 @@ et « Envoyer » juste dessous, sous le même pouce. */
 .loupe-p { display: flex; flex-direction: column; align-items: center; gap: 8px; color: #fff; }
 .loupe-p .pl-c { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.35); color: #fff; }
 .loupe-p .pl-c.on { background: var(--warn); border-color: var(--warn); }
+/* Podium des releveurs : encart au-dessus de la liste des points, et sa feuille. */
+.podium-b { display: flex; align-items: center; gap: 12px; width: 100%; margin: 4px 0 12px; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--signal); background: linear-gradient(135deg, rgba(232,176,0,.18), rgba(232,176,0,.04)); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.podium-b .pd-ic { font-size: 2rem; line-height: 1; }
+.podium-b .pd-t { flex: 1; display: flex; flex-direction: column; }
+.podium-b .pd-t b { font-family: var(--font-label); font-size: 1.35rem; letter-spacing: .02em; }
+.podium-b .pd-t small { color: var(--muted); font-size: .85rem; }
+.podium-b .pd-pts { font-family: var(--font-label); font-weight: 700; font-size: 1.6rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.podium-b .pd-pts small { font-size: .8rem; font-weight: 600; margin-left: 2px; }
+.podium-b.fete { animation: pdFete 1s ease-in-out 3; }
+@keyframes pdFete { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); box-shadow: 0 0 0 6px rgba(232,176,0,.35); } }
+.pd-marches { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; gap: 6px; margin-top: 4px; }
+.pd-m { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.pd-m .ps { font-weight: 700; font-size: .82rem; line-height: 1.15; overflow-wrap: anywhere; }
+.pd-m .sc { font-family: var(--font-label); font-weight: 700; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.pd-m .bloc { width: 100%; border-radius: 10px 10px 4px 4px; display: flex; align-items: flex-start; justify-content: center; padding-top: 6px; font-size: 1.7rem; background: rgba(232,176,0,.25); }
+.pd-m.r1 .bloc { height: 92px; background: linear-gradient(#F2C230, #E8B000); }
+.pd-m.r2 .bloc { height: 68px; background: linear-gradient(#DCE0E3, #B7BEC4); }
+.pd-m.r3 .bloc { height: 50px; background: linear-gradient(#E3B48A, #C98B57); }
+.pd-m.moi .ps { color: var(--ok); }
+.pd-moi { border-radius: 12px; padding: 12px; background: var(--bg); display: flex; flex-direction: column; gap: 4px; }
+.pd-moi .gros { font-family: var(--font-label); font-size: 2.2rem; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.pd-moi .gros small { font-size: 1rem; color: var(--muted); font-weight: 600; }
+.pd-moi .elan { font-weight: 600; color: var(--ok); }
+.pd-det { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: .85rem; text-align: left; color: var(--muted); }
+.pd-det b { color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+.pd-liste { display: flex; flex-direction: column; gap: 3px; text-align: left; font-size: .92rem; }
+.pd-liste .l { display: flex; gap: 8px; padding: 6px 8px; border-radius: 8px; }
+.pd-liste .l.moi { background: rgba(232,176,0,.2); font-weight: 700; }
+.pd-liste .l span:first-child { width: 2.2em; }
+.pd-liste .l b { flex: 1; font-weight: inherit; overflow-wrap: anywhere; }
+.pd-liste .l i { font-style: normal; font-variant-numeric: tabular-nums; }
+.pd-h3 { margin: 6px 0 0; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); text-align: left; }
+.pd-ps { display: flex; gap: 6px; }
+.pd-ps input { flex: 1; min-width: 0; font: inherit; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: inherit; }
+.pd-regle { font-size: .8rem; color: var(--muted); text-align: left; margin: 0; }
+.pd-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 80; overflow: hidden; }
+.pd-confetti i { position: absolute; top: -40px; font-style: normal; font-size: 1.6rem; animation: pdTombe 2.6s ease-in forwards; }
+@keyframes pdTombe { to { transform: translateY(110vh) rotate(540deg); opacity: .6; } }
 </style>
 </head>
 <body>
@@ -726,6 +764,13 @@ fois confirmés sur place par un agent. Masqué quand il n'y en a pas. -->
     <div class="t"><strong id="flash-t"></strong><span id="flash-s"></span></div>
   </div>
 
+  <!-- Podium des releveurs : seulement pour les agents « Jeu podium » (case cochée dans la console). -->
+  <button type="button" class="podium-b" id="podium-b" hidden>
+    <span class="pd-ic" aria-hidden="true">🏆</span>
+    <span class="pd-t"><b id="podium-rang">Podium</b><small id="podium-sous">Classement du mois</small></span>
+    <span class="pd-pts" id="podium-pts"></span>
+  </button>
+
   <div>
     <button type="button" class="rd-tg eyebrow" id="round-tg" aria-expanded="true"><span id="round-t">Points de collecte — appuie pour en choisir un</span><span class="rd-ch" id="round-ch"></span></button>
     <ul class="round" id="round"></ul>
@@ -813,6 +858,23 @@ fois confirmés sur place par un agent. Masqué quand il n'y en a pas. -->
   <img src="icon-192.png" alt="">
   <div class="inst-t"><b id="inst-b">Installer l'appli sur ton téléphone</b><span id="inst-txt">Une icône sur l'écran d'accueil : l'appli s'ouvre en plein écran, comme une vraie application.</span>
     <div class="inst-a"><button type="button" class="inst-ok" id="inst-ok">Installer</button><button type="button" class="inst-non" id="inst-non">Plus tard</button></div></div>
+</div>
+<div class="sheet" id="podium-s" hidden>
+  <div class="sheet-c" role="dialog" aria-modal="true" aria-labelledby="podium-t">
+    <h2 id="podium-t">🏆 Podium du mois</h2>
+    <div class="pd-marches" id="podium-marches"></div>
+    <div class="pd-moi" id="podium-moi"></div>
+    <h3 class="pd-h3">Classement</h3>
+    <div class="pd-liste" id="podium-liste"></div>
+    <div id="podium-champ"></div>
+    <h3 class="pd-h3">Ton pseudo</h3>
+    <p class="sheet-h" style="text-align:left">Les autres ne voient que ton pseudo, jamais ton nom.</p>
+    <div class="pd-ps"><input id="podium-pseudo" maxlength="24" autocomplete="off" aria-label="Ton pseudo"><button type="button" class="q-btn" id="podium-pseudo-ok">Changer</button></div>
+    <p class="sheet-h" id="podium-pseudo-msg" style="text-align:left"></p>
+    <h3 class="pd-h3">Règlement</h3>
+    <p class="pd-regle" id="podium-regle"></p>
+    <div class="sheet-a"><button type="button" class="q-btn" id="podium-x">Fermer</button></div>
+  </div>
 </div>
 <div class="sheet" id="journal-s" hidden>
   <div class="sheet-c" role="dialog" aria-modal="true" aria-labelledby="journal-t" style="text-align:left">
@@ -1187,6 +1249,7 @@ async function noterEnvoyee(it) {
   d.items.push(Object.assign({}, it, { envoyeLe: new Date().toISOString() }));
   await cfgPut(CLE_DERNIER, d);
   await noterJournal(it);
+  try { podiumApresPhoto(); } catch {}
 }
 /* Journal des envois (10 derniers jours, 200 lignes au plus) : la preuve, côté
    téléphone, de ce qui est vraiment arrivé au serveur. Le service worker y écrit aussi. */
@@ -3304,6 +3367,161 @@ document.addEventListener("click", e => {
   const el = $("mode-bulle");
   if (!el.hidden && !el.contains(e.target) && e.target.id !== "mode-b") { el.hidden = true; $("mode-i").setAttribute("aria-expanded", "false"); }
 });
+
+/* ===== Podium des releveurs =====
+   Classement du mois calculé par le serveur (action « podium » du webhook terrain, avec le code
+   de l'agent) : seulement des pseudos, et le score de l'agent lui-même. Réservé aux agents dont la
+   case « Jeu podium » est cochée dans la console ; pour les autres, l'encart reste caché.
+   Fanfare et confettis quand l'agent gagne une place, ou quand il est champion du mois passé. */
+const CLE_PODIUM = "pav-podium";
+let PODIUM = null;
+try { PODIUM = JSON.parse(localStorage.getItem(CLE_PODIUM) || "null"); } catch {}
+let podiumEnCours = false, podiumFeteAttente = null;
+const fmtPts = n => Number(n || 0).toLocaleString("fr-FR");
+const medaille = r => r === 1 ? "🥇" : r === 2 ? "🥈" : r === 3 ? "🥉" : r + "ᵉ";
+const rangTxt = r => r === 1 ? "1er" : r + "ᵉ";
+
+async function chargerPodium(force) {
+  const url = urlTerrain();
+  if (!url || !CODE || !navigator.onLine || podiumEnCours) { afficherPodium(); return; }
+  if (!force && PODIUM && PODIUM.code === CODE && Date.now() - PODIUM.t < 10 * 60e3) { afficherPodium(); return; }
+  podiumEnCours = true;
+  try {
+    const fd = new FormData();
+    fd.append("code", CODE);
+    fd.append("commune", (CONF.commune && CONF.commune.nom) || "");
+    fd.append("action", "podium");
+    const r = await fetch(url, { method: "POST", body: fd });
+    if (!r.ok) return;
+    const j = await r.json().catch(() => null);
+    if (!j || !j.ok) return;
+    const avant = PODIUM && PODIUM.code === CODE ? PODIUM.j : null;
+    PODIUM = { t: Date.now(), code: CODE, j };
+    try { localStorage.setItem(CLE_PODIUM, JSON.stringify(PODIUM)); } catch {}
+    afficherPodium();
+    verifierFete(avant, j);
+  } catch {} finally { podiumEnCours = false; }
+}
+
+function afficherPodium() {
+  const b = $("podium-b"); if (!b) return;
+  const j = PODIUM && PODIUM.code === CODE ? PODIUM.j : null;
+  if (!j || !j.participe || j.actif === false || !j.moi) { b.hidden = true; return; }
+  b.hidden = false;
+  const m = j.moi;
+  $("podium-rang").textContent = (m.rang <= 3 ? medaille(m.rang) + " " : "") + rangTxt(m.rang) + " sur " + m.sur;
+  $("podium-sous").textContent = m.devant ? "Plus que " + fmtPts(m.devant.ecart) + " pts pour passer devant " + m.devant.pseudo : (m.score > 0 ? "Tu es en tête — garde ta place !" : "Un relevé = +" + fmtPts(j.bareme.releve) + " pts");
+  $("podium-pts").innerHTML = fmtPts(m.score) + "<small>pts</small>";
+  if (!$("podium-s").hidden) remplirPodium();
+}
+
+function remplirPodium() {
+  const j = PODIUM && PODIUM.j; if (!j || !j.moi) return;
+  const m = j.moi, cl = j.classement || [], B = j.bareme || {};
+  $("podium-t").textContent = "🏆 Podium de " + (j.nomMois || "ce mois-ci");
+  const marche = (x, r) => x
+    ? `<div class="pd-m r${r}${x.moi ? " moi" : ""}"><span class="ps">${esc(x.moi ? "Toi" : x.pseudo)}</span><span class="sc">${fmtPts(x.score)}</span><div class="bloc">${medaille(x.rang)}</div></div>`
+    : `<div class="pd-m r${r}"><span class="ps">—</span><span class="sc">&nbsp;</span><div class="bloc" style="opacity:.35">${medaille(r)}</div></div>`;
+  const haut = cl.filter(x => x.score > 0);
+  $("podium-marches").innerHTML = marche(haut[1], 2) + marche(haut[0], 1) + marche(haut[2], 3);
+  const d = m.detail || {};
+  const elan = m.devant ? `Encore <b>${fmtPts(m.devant.ecart)} pts</b> pour passer devant ${esc(m.devant.pseudo)} : un relevé en rapporte ${fmtPts(B.releve)}, ${fmtPts(B.releve + B.rattrapage)} s'il attendait depuis ${j.seuil} jours.` : (m.score > 0 ? "Tu es en tête du classement 👑 Continue comme ça !" : "Premier relevé du mois = +" + fmtPts(B.releve) + " pts !");
+  $("podium-moi").innerHTML = `<span class="sheet-h">${esc(m.pseudo)}</span><span class="gros">${fmtPts(m.score)} <small>pts · ${rangTxt(m.rang)} sur ${m.sur}</small></span><span class="elan">${elan}</span>`
+    + `<div class="pd-det"><span>${d.releves || 0} relevé(s) × ${fmtPts(B.releve)}</span><b>${fmtPts((d.releves || 0) * B.releve)}</b>`
+    + (d.rattrapages ? `<span>${d.rattrapages} point(s) rattrapé(s) × ${fmtPts(B.rattrapage)}</span><b>${fmtPts(d.rattrapages * B.rattrapage)}</b>` : "")
+    + (d.signaux ? `<span>${d.signaux} signalement(s) × ${fmtPts(B.signal)}</span><b>${fmtPts(d.signaux * B.signal)}</b>` : "")
+    + (d.semaines ? `<span>${d.semaines} semaine(s) à jour × ${fmtPts(B.semaine)}</span><b>${fmtPts(d.semaines * B.semaine)}</b>` : "") + `</div>`;
+  $("podium-liste").innerHTML = cl.map(x => `<div class="l${x.moi ? " moi" : ""}"><span>${medaille(x.rang)}</span><b>${esc(x.moi ? "Toi (" + x.pseudo + ")" : x.pseudo)}</b><i>${fmtPts(x.score)} pts</i></div>`).join("") || '<p class="sheet-h">Pas encore de points ce mois-ci.</p>';
+  const ch = j.champions && j.champions.podium || [];
+  $("podium-champ").innerHTML = ch.length ? `<h3 class="pd-h3">Champions de ${esc(j.champions.nomMois)}</h3><div class="pd-liste">` + ch.map(x => `<div class="l${x.moi ? " moi" : ""}"><span>${medaille(x.rang)}</span><b>${esc(x.moi ? "Toi (" + x.pseudo + ")" : x.pseudo)}</b><i>${fmtPts(x.score)} pts</i></div>`).join("") + "</div>" : "";
+  const ip = $("podium-pseudo"); if (document.activeElement !== ip) ip.value = m.pseudo;
+  $("podium-regle").textContent = `Classement remis à zéro le 1er de chaque mois. +${fmtPts(B.releve)} pts par point relevé (une fois par point et par jour) ; +${fmtPts(B.rattrapage)} si le point attendait depuis ${j.seuil} jours ou plus ; +${fmtPts(B.signal)} par signalement (conteneur plein, dépôt) confirmé ; +${fmtPts(B.semaine)} chaque lundi si aucun de tes points suivis n'a pris de retard la semaine passée.`;
+}
+
+function ouvrirPodium() {
+  $("podium-pseudo-msg").textContent = "";
+  remplirPodium();
+  $("podium-s").hidden = false;
+  if (podiumFeteAttente) { const f = podiumFeteAttente; podiumFeteAttente = null; debloquerSon(); feter(f); }
+  if (!PODIUM || Date.now() - PODIUM.t > 2 * 60e3) chargerPodium(true);
+}
+
+/* Place gagnée (même mois), ou champion du mois passé (une fois). Sans son possible
+   (pas encore de geste de l'agent), l'encart clignote et la fête attend l'appui. */
+function verifierFete(avant, j) {
+  if (!j || !j.participe || !j.moi) return;
+  let msg = null;
+  const ch = (j.champions && j.champions.podium || []).find(x => x.moi);
+  const cleCh = "pav-podium-champion-" + (j.champions && j.champions.mois);
+  let dejaCh = true; try { dejaCh = !!localStorage.getItem(cleCh); } catch {}
+  if (ch && !dejaCh) { msg = (ch.rang === 1 ? "Champion" : medaille(ch.rang) + " du podium") + " de " + j.champions.nomMois + " ! 🎉"; try { localStorage.setItem(cleCh, "1"); } catch {} }
+  else if (avant && avant.moi && avant.mois === j.mois && j.moi.rang < avant.moi.rang && j.moi.score > 0) msg = "Tu passes " + rangTxt(j.moi.rang) + (j.moi.rang === 1 ? " — en tête ! 👑" : " ! 🎉");
+  if (!msg) return;
+  if (AUDIO && AUDIO.state === "running" && document.visibilityState === "visible") feter(msg);
+  else { podiumFeteAttente = msg; const b = $("podium-b"); b.classList.add("fete"); $("podium-sous").textContent = msg + " Appuie pour fêter ça"; }
+}
+
+function feter(msg) {
+  $("podium-b").classList.remove("fete");
+  fanfare();
+  try { if (navigator.vibrate) navigator.vibrate([80, 60, 80, 60, 200]); } catch {}
+  const c = document.createElement("div"); c.className = "pd-confetti"; c.setAttribute("aria-hidden", "true");
+  const E = ["🎉", "🏆", "⭐", "🥇", "✨", "♻️"];
+  for (let i = 0; i < 28; i++) { const e = document.createElement("i"); e.textContent = E[i % E.length]; e.style.left = Math.random() * 100 + "vw"; e.style.animationDelay = (Math.random() * .8).toFixed(2) + "s"; c.appendChild(e); }
+  document.body.appendChild(c); setTimeout(() => c.remove(), 3800);
+  const h = $("hint"); if (h) { const av = h.textContent; h.textContent = "🏆 " + msg; setTimeout(() => { if (h.textContent === "🏆 " + msg) h.textContent = av; }, 6000); }
+}
+
+/* Fanfare de vainqueur : arpège montant de trompette, puis accord tenu. */
+function fanfare() {
+  try {
+    debloquerSon(); if (!AUDIO) return;
+    const t0 = AUDIO.currentTime + 0.05;
+    const note = (f, d, l, v = 0.22) => {
+      const o = AUDIO.createOscillator(), g = AUDIO.createGain();
+      o.type = "sawtooth"; o.frequency.value = f;
+      const fl = AUDIO.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = 2400;
+      g.gain.setValueAtTime(0.0001, t0 + d);
+      g.gain.exponentialRampToValueAtTime(v, t0 + d + 0.03);
+      g.gain.setValueAtTime(v, t0 + d + l * 0.7);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + l);
+      o.connect(fl); fl.connect(g); g.connect(AUDIO.destination); o.start(t0 + d); o.stop(t0 + d + l + 0.05);
+    };
+    [[523.25, 0, .14], [523.25, .16, .14], [523.25, .32, .14], [659.25, .48, .3], [523.25, .82, .16], [659.25, 1.0, .16], [783.99, 1.18, .7]].forEach(([f, d, l]) => note(f, d, l));
+    [523.25, 659.25, 783.99, 1046.5].forEach(f => note(f, 1.18, 1.1, 0.09));
+  } catch {}
+}
+
+async function changerPseudo() {
+  const p = $("podium-pseudo").value.trim().replace(/\s+/g, " "), m = $("podium-pseudo-msg"), bt = $("podium-pseudo-ok");
+  if (!p || (PODIUM && PODIUM.j && PODIUM.j.moi && p === PODIUM.j.moi.pseudo)) { m.textContent = "Écris le nouveau pseudo, puis « Changer »."; return; }
+  if (!navigator.onLine) { m.textContent = "Il faut du réseau pour changer de pseudo."; return; }
+  bt.disabled = true; m.textContent = "Enregistrement…";
+  try {
+    const fd = new FormData();
+    fd.append("code", CODE); fd.append("commune", (CONF.commune && CONF.commune.nom) || ""); fd.append("action", "pseudo"); fd.append("pseudo", p);
+    const r = await fetch(urlTerrain(), { method: "POST", body: fd });
+    const j = await r.json().catch(() => null);
+    if (!j || !j.ok) { m.textContent = (j && j.erreur) || "Le serveur n'a pas pu enregistrer ce pseudo. Réessaie."; return; }
+    m.textContent = "✓ Tu t'appelles désormais « " + j.pseudo + " » dans le classement.";
+    if (PODIUM && PODIUM.j && PODIUM.j.moi) { PODIUM.j.moi.pseudo = j.pseudo; (PODIUM.j.classement || []).forEach(x => { if (x.moi) x.pseudo = j.pseudo; }); }
+    chargerPodium(true);
+  } catch { m.textContent = "Pas de réponse du serveur. Réessaie dans un instant."; }
+  finally { bt.disabled = false; }
+}
+
+$("podium-b").addEventListener("click", ouvrirPodium);
+$("podium-x").addEventListener("click", () => { $("podium-s").hidden = true; });
+$("podium-s").addEventListener("click", e => { if (e.target.id === "podium-s") $("podium-s").hidden = true; });
+$("podium-pseudo-ok").addEventListener("click", changerPseudo);
+$("podium-pseudo").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); changerPseudo(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) chargerPodium(false); });
+window.addEventListener("online", () => chargerPodium(false));
+afficherPodium();
+setTimeout(() => chargerPodium(false), 2500);
+/* Après un envoi réussi, le classement bouge : on le relit (une fois, 15 s après le dernier envoi). */
+let podiumApresEnvoi = null;
+function podiumApresPhoto() { clearTimeout(podiumApresEnvoi); podiumApresEnvoi = setTimeout(() => chargerPodium(true), 15000); }
 </script>
 
 <script type="module">
