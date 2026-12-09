@@ -3444,7 +3444,7 @@ function remplirPodium() {
   const ch = j.champions && j.champions.podium || [];
   $("podium-champ").innerHTML = ch.length ? `<h3 class="pd-h3">Champions de ${esc(j.champions.nomMois)}</h3><div class="pd-liste">` + ch.map(x => `<div class="l${x.moi ? " moi" : ""}"><span>${medaille(x.rang)}</span><b>${esc(x.moi ? "Toi (" + x.pseudo + ")" : x.pseudo)}</b><i>${fmtPts(x.score)} pts</i></div>`).join("") + "</div>" : "";
   const ip = $("podium-pseudo"); if (document.activeElement !== ip) ip.value = m.pseudo;
-  $("podium-regle").textContent = `Classement remis à zéro le 1er de chaque mois. +${fmtPts(B.releve)} pts par point relevé (une fois par point et par jour) ; +${fmtPts(B.rattrapage)} si le point attendait depuis ${j.seuil} jours ou plus ; +${fmtPts(B.signal)} par signalement (conteneur plein, dépôt) confirmé ; +${fmtPts(B.semaine)} chaque lundi si aucun de tes points suivis n'a pris de retard la semaine passée.`;
+  $("podium-regle").textContent = `Classement remis à zéro le 1er de chaque mois. +${fmtPts(B.releve)} pts par point relevé (une fois par point et par jour) ; +${fmtPts(B.rattrapage)} si le point attendait depuis ${j.seuil} jours ou plus ; +${fmtPts(B.signal)} par signalement (conteneur plein, dépôt) confirmé ; +${fmtPts(B.semaine)} chaque lundi si aucun de tes points suivis n'a pris de retard la semaine passée.` + (j.mot ? " " + j.mot : "");
 }
 
 function ouvrirPodium() {
