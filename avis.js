@@ -118,6 +118,8 @@
       "Rien ne part tant que tu n'as pas appuyé sur « Envoyer » : avant, tu peux revoir chaque photo sous son point et la supprimer si elle est ratée.",
       "Après chaque photo, une fenêtre te propose de signaler un conteneur plein, un dépôt au sol ou un îlot propre : ton œil voit ce que la photo ne montre pas toujours.",
       "En haut de l'écran, « Points à relever en priorité » liste les points sans photo depuis plusieurs jours : appuie sur l'un d'eux pour le choisir.",
+      "📍 Ton GPS marche-t-il ? La ligne « 📍 GPS OK · ±15 m » sous le point le dit. S'il ne propose aucun point, c'est qu'aucun n'est à moins de 100 m : la ligne indique alors le plus proche et sa distance.",
+      "📍 Administrateur terrain : une photo importée hors de tout point connu propose « Créer un point ici » (ou « Proposer un nouveau point » après la mise en service), nom de la rue prérempli, et la photo y est rattachée.",
       "Le GPS choisit le point le plus proche. Si tu n'es pas tout près, appuie sur le bon point dans la liste « Points de collecte » pour le choisir à la main.",
       "Un doute sur un envoi ? « Mes derniers envois », en bas de l'écran, liste point par point les photos bien arrivées sur le serveur ces 10 derniers jours.",
       "🏆 Si la mairie t'a inscrit au jeu podium, l'encart trophée tout en haut montre ton rang du mois et les points qui te manquent pour passer devant le suivant : appuie dessus pour voir tout le classement.",
