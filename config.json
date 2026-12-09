@@ -15,7 +15,8 @@
   "terrain": {
     "rayonM": 100,
     "precisionMaxM": 30,
-    "alerteJours": 2
+    "alerteJours": 2,
+    "alerteMailJours": "7"
   },
   "mentions": {
     "source": "classeur « PAV Albon — relevés points de collecte », feuilles Référentiel et Observations"
@@ -30,6 +31,12 @@
   },
   "apparence": {
     "couleurCadre": "#e8b000"
+  },
+  "podium": {
+    "actif": "oui"
+  },
+  "alertes": {
+    "rappelJours": "3"
   },
   "meteo": {
     "seuilGrandeVille": 200
