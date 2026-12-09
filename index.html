@@ -1015,7 +1015,7 @@ try { const m = JSON.parse(localStorage.getItem("pav-mes-points") || "null"); if
 const estMien = code => MES_POINTS.includes(code);
 /* ADMIN est déclaré plus bas : l'accès est protégé (le premier rendu peut arriver avant). */
 const adminTerrain = () => { try { return !!(ADMIN && ADMIN.admin); } catch { return false; } };
-const restreint = () => VUE_POINTS === "siens" && MES_POINTS.length > 0 && !adminTerrain();
+const restreint = () => VUE_POINTS === "siens" && MES_POINTS.length > 0; // le serveur ne renvoie « siens » à un admin que si sa fiche le dit
 function visibles() { return restreint() ? SITES.filter(s => estMien(s.code)) : SITES; }
 const nbColonnes = s => Object.values(s.postes).reduce((a, b) => a + b, 0);
 
