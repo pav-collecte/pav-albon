@@ -1008,6 +1008,15 @@ let URL_PARTAGE = CONF.adresses.application || location.origin + "/";
 /* Le référentiel : vide au départ, rempli par le cache puis par le réseau.
    Format d'un site : { code, nom, lat, lon, postes: { <flux>: <colonnes> } } */
 let SITES = [];
+/* Points suivis par l'agent (fiche agent dans la console) et points visibles : « tous » (les siens en
+   premier ⭐) ou « siens » (seulement ses points). Donnés par le serveur avec le rôle, gardés pour le hors-ligne. */
+let MES_POINTS = [], VUE_POINTS = "tous";
+try { const m = JSON.parse(localStorage.getItem("pav-mes-points") || "null"); if (m && m.code === localStorage.getItem("pav-code")) { MES_POINTS = m.points || []; VUE_POINTS = m.vue || "tous"; } } catch {}
+const estMien = code => MES_POINTS.includes(code);
+/* ADMIN est déclaré plus bas : l'accès est protégé (le premier rendu peut arriver avant). */
+const adminTerrain = () => { try { return !!(ADMIN && ADMIN.admin); } catch { return false; } };
+const restreint = () => VUE_POINTS === "siens" && MES_POINTS.length > 0 && !adminTerrain();
+function visibles() { return restreint() ? SITES.filter(s => estMien(s.code)) : SITES; }
 const nbColonnes = s => Object.values(s.postes).reduce((a, b) => a + b, 0);
 
 /* Les clés de flux viennent de l'énumération SQL (ordures_menageres…) : on ne
@@ -1072,9 +1081,9 @@ function enRetard() {
   const seuil = (CONF.terrain && CONF.terrain.alerteJours) || 0;
   if (!seuil || !DERNIERS) return [];
   const cle = j => j === null ? 1e9 : j;
-  return SITES.map(s => ({ s, j: joursSans(s.code) }))
+  return visibles().map(s => ({ s, j: joursSans(s.code) }))
     .filter(x => !faits.has(x.s.code) && (x.j === null || x.j >= seuil))
-    .sort((a, b) => cle(b.j) - cle(a.j));
+    .sort((a, b) => (estMien(b.s.code) - estMien(a.s.code)) || cle(b.j) - cle(a.j));
 }
 
 async function chargerReferentiel() {
@@ -1181,7 +1190,7 @@ const distance = (a, b) => {
   return 2 * R * Math.asin(Math.sqrt(x));
 };
 function identifierSite(pos) {
-  const classes = SITES.map(s => ({ site:s, d: Math.round(distance(pos, s)) }))
+  const classes = visibles().map(s => ({ site:s, d: Math.round(distance(pos, s)) }))
                        .sort((a,b) => a.d - b.d);
   if (pos.precision_m > PRECISION_MAX_M) return { statut:"precision_insuffisante", candidats: classes.slice(0,3) };
   const [p1, p2] = classes;
@@ -1571,10 +1580,10 @@ function rendre() {
       ? `${retards.length} points à relever en priorité` : "1 point à relever en priorité";
     $("retard-s").textContent = `Sans photo depuis ${seuil} jour${seuil > 1 ? "s" : ""} ou plus. Appuie sur un point pour le choisir.`;
     /* Grandes villes : les 8 plus proches seulement, le reste est compté. */
-    const rt = position ? retards.slice().sort((a, b) => distance(position, a.s) - distance(position, b.s)) : retards;
+    const rt = position ? retards.slice().sort((a, b) => (estMien(b.s.code) - estMien(a.s.code)) || distance(position, a.s) - distance(position, b.s)) : retards;
     const RT_MAX = 8, rtVus = rt.slice(0, RT_MAX);
     $("retard-l").innerHTML = rtVus.map(x =>
-      `<li><button type="button" data-code="${x.s.code}"><span>${x.s.nom}</span>` +
+      `<li><button type="button" data-code="${x.s.code}"><span>${estMien(x.s.code) ? "⭐ " : ""}${x.s.nom}</span>` +
       `<span class="j">${x.j === null ? "jamais relevé" : libJ(x.j)} &rsaquo;</span></button></li>`).join("")
       + (rt.length > RT_MAX ? `<li class="rt-plus" style="list-style:none;padding:6px 4px;font-size:.85rem;opacity:.8">… et ${rt.length - RT_MAX} autre${rt.length - RT_MAX > 1 ? "s" : ""} plus loin.</li>` : "");
   }
@@ -1628,8 +1637,10 @@ function rendre() {
 
   /* Grandes villes : le point où l'on est (puis les plus proches) en tête, et
      seulement les plus proches affichés tant qu'on ne demande pas tout. */
-  let ordre = SITES.slice();
+  let ordre = visibles().slice();
   if (position) ordre = ordre.map(s => ({ s, d: distance(position, s) })).sort((a, b) => a.d - b.d).map(x => x.s);
+  if (MES_POINTS.length) ordre = [...ordre.filter(s => estMien(s.code)), ...ordre.filter(s => !estMien(s.code))]; // ses points d'abord
+  $("round-t").textContent = restreint() ? "Mes points ⭐ — appuie pour en choisir un" : MES_POINTS.length ? "Points de collecte — les tiens ⭐ d'abord" : "Points de collecte — appuie pour en choisir un";
   if (courant) ordre = [courant, ...ordre.filter(s => s.code !== courant.code)];
   const nTotal = ordre.length;
   let caches = 0;
@@ -1660,7 +1671,7 @@ function rendre() {
       : attente > 1 ? `${attente} photos`
       : (nbColonnes(s) > 1 ? `1 photo · ${nbColonnes(s)} col.` : "1 photo");
     let bloc = `<li class="${cls}"><button type="button" data-code="${s.code}">` +
-      `<span class="dot"></span><span class="nm">${s.nom}</span>` +
+      `<span class="dot"></span><span class="nm">${estMien(s.code) ? "⭐ " : ""}${s.nom}</span>` +
       (codesRetard.has(s.code) ? `<span class="tag-r">à relever &middot; ${libJ(codesRetard.get(s.code))}</span>` : "") +
       `<span class="cd">${droite}</span>` +
       `</button></li>`;
@@ -1705,7 +1716,7 @@ var procheVu = "";
 function suivreProche() {
   if (!position || !SITES.length) return;
   let m = null, md = Infinity;
-  for (const s of SITES) { const d = distance(position, s); if (d < md) { md = d; m = s; } }
+  for (const s of visibles()) { const d = distance(position, s); if (d < md) { md = d; m = s; } }
   const k = m ? m.code : "";
   if (k !== procheVu) { procheVu = k; rendre(); }
 }
@@ -2157,8 +2168,8 @@ function rendreImport(trop = 0) {
   if (trop > 0) t += ` (${trop} photo${trop > 1 ? "s" : ""} au-delà de ${MAX_LOT} ignorée${trop > 1 ? "s" : ""})`;
   $("imp-t").textContent = t;
   $("imp-tout").innerHTML = `<option value="">— choisir un point —</option>` +
-    SITES.map(x => `<option value="${x.code}">${x.nom}</option>`).join("");
-  const opts = s => SITES.map(x =>
+    visibles().map(x => `<option value="${x.code}">${x.nom}</option>`).join("");
+  const opts = s => visibles().map(x =>
     `<option value="${x.code}"${s && s.code === x.code ? " selected" : ""}>${x.nom}</option>`).join("");
   $("imp-list").innerHTML = aImporter.map((x, i) => {
     const h = x.quand.toLocaleString("fr-FR",
@@ -2912,7 +2923,14 @@ async function verifierRole() {
       return;
     }
     if (r.status === 401 || r.status === 403) ADMIN = { code: CODE, admin: false };
-    else if (r.ok && j && j.ok) ADMIN = { code: CODE, admin: !!j.admin, nom: j.nom || "", init: j.initialisation !== false };
+    else if (r.ok && j && j.ok) {
+      ADMIN = { code: CODE, admin: !!j.admin, nom: j.nom || "", init: j.initialisation !== false };
+      if (Array.isArray(j.points)) {
+        MES_POINTS = j.points.map(x => String(x).toUpperCase()); VUE_POINTS = j.vue === "siens" ? "siens" : "tous";
+        try { localStorage.setItem("pav-mes-points", JSON.stringify({ code: CODE, points: MES_POINTS, vue: VUE_POINTS })); } catch {}
+        try { rendre(); } catch {}
+      }
+    }
     else return;
     try { localStorage.setItem("pav-admin", JSON.stringify(ADMIN)); } catch {}
     rendreAVerifier(true);
