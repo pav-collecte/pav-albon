@@ -16,7 +16,8 @@
     "rayonM": 100,
     "precisionMaxM": 30,
     "alerteJours": 2,
-    "alerteMailJours": "7"
+    "alerteMailJours": "7",
+    "vuePoints": "tous"
   },
   "mentions": {
     "source": "classeur « PAV Albon — relevés points de collecte », feuilles Référentiel et Observations"
