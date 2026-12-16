@@ -1,7 +1,7 @@
 {
  "commune": "Albon",
  "departement": "26",
- "maj": "2026-12-15T10:45:40Z",
+ "maj": "2026-12-16T10:30:41Z",
  "source": "classeur des relevés de Albon",
  "referentiel": [
   {
@@ -6638,6 +6638,46 @@
    "personneVisible": false,
    "plaqueLisible": false,
    "agent": ""
+  },
+  {
+   "uuid": "87694df3-a7fb-4bfa-aa04-004077d8902a",
+   "ts": "2026-12-16T10:28:49.672Z",
+   "site": "ALB-02",
+   "flux": "papier",
+   "photo": "1PJESyl1YwilNq41gy7a8xIzZd8vwxROl",
+   "inaccessible": false,
+   "vues": 2,
+   "dessus": 0,
+   "bloquees": 1,
+   "pleines": 0,
+   "depotSol": true,
+   "sacs": 0,
+   "cause": "indetermine",
+   "confiance": 0.45,
+   "texte": "Détritus épars seulement. Deux ouvertures à liseré bleu (autocollants « papiers et cartonnettes ») ; un morceau de carton dépasse de l'ouverture de gauche, la seconde ouverture est vide ; quelques petits détritus épars au pied à droite. Flux bleu papier/cartonnettes absent de la liste attendue du site, rattachement incertain.",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": ""
+  },
+  {
+   "uuid": "87694df3-a7fb-4bfa-aa04-004077d8902a",
+   "ts": "2026-12-16T10:28:49.672Z",
+   "site": "ALB-02",
+   "flux": "carton",
+   "photo": "1PJESyl1YwilNq41gy7a8xIzZd8vwxROl",
+   "inaccessible": false,
+   "vues": 1,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 1,
+   "depotSol": false,
+   "sacs": 0,
+   "cause": "saturation",
+   "confiance": 0,
+   "texte": "Conteneur signalé plein par l'agent, non visible sur la photo. [agent : plein]",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": "plein"
   }
  ]
 }
