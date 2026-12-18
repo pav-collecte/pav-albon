@@ -1,7 +1,7 @@
 {
  "commune": "Albon",
  "departement": "26",
- "maj": "2026-12-17T19:45:45Z",
+ "maj": "2026-12-18T08:15:40Z",
  "source": "classeur des relevés de Albon",
  "referentiel": [
   {
@@ -7026,6 +7026,46 @@
    "personneVisible": false,
    "plaqueLisible": false,
    "agent": "sale"
+  },
+  {
+   "uuid": "37e3a2dd-5682-43b3-a761-9b4ad098d48e",
+   "ts": "2026-12-18T08:14:14.296Z",
+   "site": "ALB-03",
+   "flux": "ordures_menageres",
+   "photo": "15JWQjnoyfYbAoABV6cQMU6bDHm0c4X2U",
+   "inaccessible": false,
+   "vues": 2,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 0,
+   "depotSol": false,
+   "sacs": 0,
+   "cause": "",
+   "confiance": 0.85,
+   "texte": "Signalé propre par l'agent. Deux colonnes semi-enterrées à dôme gris avec pictogramme de sac, couvercles propres, aucun déchet posé dessus, ni dans l'ouverture, ni au sol ; l'intérieur n'est pas visible. Le bac vert sur roulettes à droite n'est pas identifiable avec certitude et n'est pas compté.",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": ""
+  },
+  {
+   "uuid": "37e3a2dd-5682-43b3-a761-9b4ad098d48e",
+   "ts": "2026-12-18T08:14:14.296Z",
+   "site": "ALB-03",
+   "flux": "verre",
+   "photo": "11_hd-uNtG4y_tLm25vHnkRPZFoAGsdbD",
+   "inaccessible": false,
+   "vues": 1,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 0,
+   "depotSol": false,
+   "sacs": 0,
+   "cause": "",
+   "confiance": 0.4,
+   "texte": "Signalé propre par l'agent. Conteneur vert sur roulettes à droite, identification du flux incertaine (verre supposé) ; rien dessus ni au sol, ouverture non lisible.",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": ""
   }
  ]
 }
