@@ -727,7 +727,7 @@ et « Envoyer » juste dessous, sous le même pouce. */
 fois confirmés sur place par un agent. Masqué quand il n'y en a pas. -->
 <style>.nv-b{display:block;width:100%;padding:12px;border-radius:12px;border:2px dashed currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}.nv-i{margin:.5em 0 0;font-weight:600}</style>
 <div class="averif" id="nouv" hidden></div>
-<div id="lien-admin" hidden style="margin:12px 0"><a class="nv-b" href="admin.html" style="text-align:center;text-decoration:none;border-style:solid;display:flex;align-items:center;justify-content:center;gap:8px"><svg class="ic-b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.8 14.6c2.3.1 4 1.6 4.6 4.4"/></svg>Gérer les agents de la commune</a></div>
+<div id="lien-admin" hidden style="margin:12px 0"><a class="nv-b" id="lien-admin-a" href="admin.html" style="text-align:center;text-decoration:none;border-style:solid;display:flex;align-items:center;justify-content:center;gap:8px"><svg class="ic-b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.8 14.6c2.3.1 4 1.6 4.6 4.4"/></svg>Gérer les agents de la commune</a></div>
 <div class="averif" id="averif" hidden>
 <button type="button" class="av-tg" id="averif-tg" aria-expanded="true"><div class="av-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><path d="m9 10 2 2 4-4"/></svg><span id="averif-t"></span><span class="av-ch" id="averif-ch"></span></div></button>
 <p class="av-s" id="averif-s"></p>
@@ -3568,6 +3568,17 @@ rendreAVerifier = function (force) {
   rendreAVerifierBase(force);
   try { rendreNouveau(); } catch {}
   // Lien vers admin.html (gestion des agents) : administrateurs seulement.
+/* 18/12 (sixtine) : si la commune a l'appli de la mairie (portail.json), « Gérer les agents » ouvre « Gérer l'équipe »
+   dans l'appli, déjà connectée ; sinon l'ancien écran admin.html. */
+try { $("lien-admin-a").addEventListener("click", e => {
+  e.preventDefault();
+  const vers = (u) => { location.href = u; };
+  fetch("portail.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(p => {
+    if (!p || !/^https:\/\/[^\s"<>#]+$/.test(p.adresse || "")) return vers("admin.html");
+    let code = ""; try { code = localStorage.getItem("pav-code") || ""; } catch {}
+    vers(p.adresse + "#" + (code ? "code=" + encodeURIComponent(code) + "&" : "") + "ouvrir=equipe&portail=1");
+  }).catch(() => vers("admin.html"));
+}); } catch {}
 try { $("lien-admin").hidden = !estAdmin(); } catch {}
 try { majMode(); } catch {}
 };
