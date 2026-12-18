@@ -3019,9 +3019,16 @@ b.classList.toggle("admin", estAdmin());
 b.textContent = estAdmin() ? "Mode admin" : "Mode agent";
 b.setAttribute("aria-label", estAdmin() ? "Mode administrateur : appuie pour passer en mode agent" : "Mode agent : appuie pour passer en mode administrateur");
 }
+/* Rôle redemandé au plus toutes les 10 min pour un même code (18/12, quota Google : chaque demande lit
+   4 onglets ; l'ouverture en faisait 2 d'affilée, et le passage vers l'appli de la mairie en rajoutait). */
+let ROLE_EN_COURS = false;
 async function verifierRole() {
   const url = urlTerrain();
-  if (!url || !CODE || !navigator.onLine) return;
+  if (!url || !CODE || !navigator.onLine || ROLE_EN_COURS) return;
+  try { const v = JSON.parse(localStorage.getItem("pav-role-vu") || "null"); if (v && v.c === CODE.slice(-3) && Date.now() - v.t < 10 * 60e3) return; } catch {}
+  ROLE_EN_COURS = true;
+  setTimeout(() => { ROLE_EN_COURS = false; }, 15000);
+  try { localStorage.setItem("pav-role-vu", JSON.stringify({ c: CODE.slice(-3), t: Date.now() })); } catch {}
   try {
     const fd = new FormData();
     fd.append("code", CODE);
