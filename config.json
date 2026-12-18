@@ -39,6 +39,9 @@
   "alertes": {
     "rappelJours": "3"
   },
+  "course": {
+    "jours": "7"
+  },
   "meteo": {
     "seuilGrandeVille": 200
   },
