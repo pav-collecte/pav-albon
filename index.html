@@ -31,6 +31,8 @@
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
+/* Place laissée en bas de page pour le bouton photo flottant. */
+body.fab-on { padding-bottom: 96px; }
 :root {
   --bg: #E8EAE6; --surface: #FFFFFF; --ink: #1A1F1C; --muted: #6A716B;
   --line: #CFD4CD; --signal: #E8B000; --signal-ink: #2A2000;
@@ -191,6 +193,20 @@ font-size: .78rem; font-weight: 600; min-height: 34px; }
 .shoot:disabled { opacity: .45; cursor: default; box-shadow: none; }
 .shoot:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
 .shoot svg { width: 28px; height: 28px; flex: none; }
+/* Bouton photo flottant, en bas au milieu, dès que le grand bouton sort de l'écran
+   (liste des points, journal…) : la photo reste à un appui, où qu'on soit dans la page. */
+.shoot-fab { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 45;
+  appearance: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px);
+  padding: 15px 24px; border-radius: 999px; background: var(--signal); color: var(--signal-ink);
+  font-family: var(--font-ui); font-size: 1.1rem; font-weight: 700; white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0,0,0,.28), 0 0 0 3px var(--surface); }
+.shoot-fab span { overflow: hidden; text-overflow: ellipsis; }
+.shoot-fab svg { width: 26px; height: 26px; flex: none; }
+.shoot-fab:active:not(:disabled) { transform: translateX(-50%) translateY(1px); }
+.shoot-fab:disabled { opacity: .55; cursor: default; }
+.shoot-fab[hidden] { display: none; }
+.shoot-fab .fab-pin, .shoot-fab.sans-point svg:first-child { display: none; }
+.shoot-fab.sans-point .fab-pin { display: block; }
 /* Tant qu'aucun point n'est choisi, c'est LE geste à faire : le bouton prend
    plus de place et bat doucement, pour qu'on ne cherche pas quoi toucher. */
 .shoot.choisir { padding-block: 34px; font-size: 1.35rem; animation: respire 2.4s ease-in-out infinite; }
@@ -807,6 +823,11 @@ fois confirmés sur place par un agent. Masqué quand il n'y en a pas. -->
     <svg id="ic-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
     <svg id="ic-point" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
     <span id="shoot-lbl">Photographier</span>
+  </button>
+  <button type="button" class="shoot-fab" id="shoot-fab" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    <svg class="fab-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    <span id="shoot-fab-lbl">Prendre une photo</span>
   </button>
   <!-- Juste sous le bouton photo : visible dès qu'une photo attend. -->
 <button type="button" class="shoot envoi" id="q-send" hidden>
@@ -1964,6 +1985,28 @@ est ouvert (mémoire pleine) : au retour, la page se recharge, la photo n'arrive
 jamais et le point choisi est perdu. On note donc le point AVANT d'ouvrir
 l'appareil : au rechargement, on le rouvre et on prévient l'agent. */
 let siteCamera = null;
+/* Bouton flottant : même geste que le grand bouton (appareil photo, ou liste sans point).
+   Affiché quand le grand bouton n'est plus à l'écran, et masqué sous les fenêtres. */
+let shootVisible = true;
+function majFab() {
+  const f = $("shoot-fab"), sh = $("shoot");
+  const voile = document.querySelector(".sheet:not([hidden]), .loupe:not([hidden]), .pd-course");
+  const montrer = !shootVisible && !voile && !sh.hidden && sh.offsetParent !== null;
+  f.hidden = !montrer; document.body.classList.toggle("fab-on", montrer);
+  if (montrer) {
+    const lbl = courant ? "Photo · " + courant.nom : $("shoot-lbl").textContent;
+    if ($("shoot-fab-lbl").textContent !== lbl) $("shoot-fab-lbl").textContent = lbl;
+    f.setAttribute("aria-label", courant ? "Prendre une photo de " + courant.nom : lbl);
+    if (f.disabled !== sh.disabled) f.disabled = sh.disabled;
+    if (f.classList.contains("sans-point") === !!courant) f.classList.toggle("sans-point", !courant);
+  }
+}
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(es => { shootVisible = es[es.length - 1].isIntersecting; majFab(); }, { threshold: 0.35 }).observe($("shoot"));
+  let fabRaf = 0;
+  new MutationObserver(() => { if (!fabRaf) fabRaf = requestAnimationFrame(() => { fabRaf = 0; majFab(); }); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["hidden", "disabled", "class"], childList: true });
+}
+$("shoot-fab").addEventListener("click", () => $("shoot").click());
 $("shoot").addEventListener("click", () => {
 if (!courant) { $("round").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
 siteCamera = courant;
