@@ -2617,9 +2617,13 @@ async function vider() {
     armer(false); majFile(); ouvrirCode("Aucun code enregistré sur ce téléphone.");
     return;
   }
+  /* Verrou posé AVANT toute attente (19/12, sixtine : « ça semble doubler ») : deux déclenchements rapprochés
+     (bouton, retour du réseau, retour sur l'appli) passaient tous deux le test pendant la lecture de la file
+     et envoyaient la même photo deux fois. */
+  envoiEnCours = true;
   const q = await qAll();
-  if (!q.length) { dernierEtat = ""; majFile(); return; }
-  envoiEnCours = true; dernierEtat = "";
+  if (!q.length) { envoiEnCours = false; dernierEtat = ""; majFile(); return; }
+  dernierEtat = "";
   envoiTotal = q.length; envoiFaites = 0;
   majFile();
   let envoyees = 0;
