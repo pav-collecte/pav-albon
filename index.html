@@ -32,7 +32,7 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 /* Place laissée en bas de page pour le bouton photo flottant. */
-body.fab-on { padding-bottom: 96px; }
+body.fab-on { padding-bottom: 132px; }   /* 20/12 : la ligne « Moteur … » reste lisible au-dessus du bouton photo flottant */
 :root {
   --bg: #E8EAE6; --surface: #FFFFFF; --ink: #1A1F1C; --muted: #6A716B;
   --line: #CFD4CD; --signal: #E8B000; --signal-ink: #2A2000;
@@ -1238,7 +1238,10 @@ async function afficherVersion() {
     const r = await fetch("version.json", { cache: "no-cache" });
     if (!r.ok) return;
     const v = (await r.json()).version;
-    if (v) $("ver").textContent = "Moteur " + v;
+    /* Cache du service worker en plus (20/12, sixtine : « on ne peut pas lire la version ») : une correction envoyée
+       sur la commune pilote change ce numéro (pav-v20…) sans changer la version du moteur. */
+    let c = ""; try { c = ((await caches.keys()).find(k => /^pav-v\d+$/.test(k)) || "").replace("pav-", ""); } catch {}
+    if (v) $("ver").textContent = "Moteur " + v + (c ? " · " + c : "");
   } catch {}
 }
 
