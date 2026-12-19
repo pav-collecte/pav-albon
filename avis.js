@@ -126,7 +126,7 @@
       "Le GPS choisit le point le plus proche. Si tu n'es pas tout près, appuie sur le bon point dans la liste « Points de collecte » pour le choisir à la main.",
       "Un doute sur un envoi ? « Mes derniers envois », en bas de l'écran, liste point par point les photos bien arrivées sur le serveur ces 10 derniers jours.",
       "🏆 Si la mairie t'a inscrit au jeu podium, l'encart trophée tout en haut montre ton rang du mois et les points qui te manquent pour passer devant le suivant : appuie dessus pour voir tout le classement.",
-      "🏆 Ton pseudo, c'est ce que les autres voient au classement (jamais ton nom) : change-le dans la fenêtre du podium, rubrique « Ton pseudo ».",
+      "🏆 Ton pseudo, c'est ce que les autres voient au classement (jamais ton nom) : touche « Toi : … ✏️ » dans l'encart du podium, ou « ✏️ Modifier » dans sa fenêtre, puis écris le nouveau pseudo et « Changer ».",
       "🏆 Un point qui attendait depuis longtemps rapporte un bonus de rattrapage, et chaque lundi un bonus récompense les tournées sans retard : le règlement complet est en bas de la fenêtre du podium.",
       "🏆 Le 1er de chaque mois, le classement repart à zéro et les champions du mois écoulé sont annoncés dans la fenêtre du podium… et par mail. Gagner une place déclenche la fanfare !",
       "⭐ Les points que la mairie t'a confiés sont marqués d'une étoile et passent en tête de la liste : commence ta tournée par eux.",

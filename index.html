@@ -706,6 +706,15 @@ et « Envoyer » juste dessous, sous le même pouce. */
 .pd-liste .l i { font-style: normal; font-variant-numeric: tabular-nums; }
 .pd-h3 { margin: 6px 0 0; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); text-align: left; }
 .pd-ps { display: flex; gap: 6px; }
+.pd-qui { display: flex; align-items: center; gap: 8px; }
+.pd-qui-ps { flex: 1; min-width: 0; text-align: left; font-family: var(--font-label); font-size: 1.35rem; font-weight: 700; overflow-wrap: anywhere; }
+.pd-modif { flex-shrink: 0; white-space: nowrap; font: inherit; font-size: .85rem; font-weight: 700; padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--signal); background: rgba(232,176,0,.15); color: inherit; cursor: pointer; }
+.pd-pseudo { display: flex; flex-direction: column; gap: 6px; border-radius: 12px; padding: 10px 12px; border: 1.5px dashed var(--signal); }
+.pd-pseudo.eclat { animation: pdEclat 1.2s ease-in-out 1; }
+@keyframes pdEclat { 0%,100% { box-shadow: 0 0 0 0 rgba(232,176,0,0); } 40% { box-shadow: 0 0 0 6px rgba(232,176,0,.45); } }
+.podium-b .pd-qui-b { align-self: flex-start; font-size: .85rem; padding: 2px 9px; margin-bottom: 2px; border-radius: 999px; background: rgba(255,255,255,.7); border: 1px solid rgba(232,176,0,.6); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.podium-b .pd-qui-b:empty { display: none; }
+.podium-b .pd-qui-b .crayon { font-size: .8em; }
 .pd-ps input { flex: 1; min-width: 0; font: inherit; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: inherit; }
 .pd-regle { font-size: .8rem; color: var(--muted); text-align: left; margin: 0; }
 .pd-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 80; overflow: hidden; }
@@ -739,7 +748,7 @@ et « Envoyer » juste dessous, sous le même pouce. */
   <!-- Podium des releveurs : seulement pour les agents « Jeu podium » (case cochée dans la console). -->
   <button type="button" class="podium-b" style="margin-top:0" id="podium-b" hidden>
     <span class="pd-ic" aria-hidden="true">🏆</span>
-    <span class="pd-t"><b id="podium-rang">Podium</b><small id="podium-sous">Classement du mois</small></span>
+    <span class="pd-t"><span class="pd-qui-b" id="podium-ps-b" title="Changer mon pseudo"></span><b id="podium-rang">Podium</b><small id="podium-sous">Classement du mois</small></span>
     <span class="pd-pts" id="podium-pts"></span>
     <span class="pd-piste" id="podium-piste" aria-hidden="true" hidden></span>
   </button>
@@ -925,13 +934,15 @@ fois confirmés sur place par un agent. Masqué quand il n'y en a pas. -->
     <h2 id="podium-t">🏆 Podium du mois</h2>
     <div class="pd-marches" id="podium-marches"></div>
     <div class="pd-moi" id="podium-moi"></div>
+    <div class="pd-pseudo" id="podium-pseudo-bloc">
+      <h3 class="pd-h3">✏️ Ton pseudo — tu peux le changer</h3>
+      <p class="sheet-h" style="text-align:left;margin:0">C'est le seul nom que les autres voient au classement, jamais ton vrai nom. Écris-en un autre, puis « Changer ».</p>
+      <div class="pd-ps"><input id="podium-pseudo" maxlength="24" autocomplete="off" enterkeyhint="done" aria-label="Ton pseudo" placeholder="Ex. : Renard malin"><button type="button" class="q-btn" id="podium-pseudo-ok">Changer</button></div>
+      <p class="sheet-h" id="podium-pseudo-msg" style="text-align:left;margin:0"></p>
+    </div>
     <h3 class="pd-h3">Classement</h3>
     <div class="pd-liste" id="podium-liste"></div>
     <div id="podium-champ"></div>
-    <h3 class="pd-h3">Ton pseudo</h3>
-    <p class="sheet-h" style="text-align:left">Les autres ne voient que ton pseudo, jamais ton nom.</p>
-    <div class="pd-ps"><input id="podium-pseudo" maxlength="24" autocomplete="off" aria-label="Ton pseudo"><button type="button" class="q-btn" id="podium-pseudo-ok">Changer</button></div>
-    <p class="sheet-h" id="podium-pseudo-msg" style="text-align:left"></p>
     <h3 class="pd-h3">Règlement</h3>
     <p class="pd-regle" id="podium-regle"></p>
     <div class="sheet-a"><button type="button" class="q-btn" id="podium-x">Fermer</button></div>
@@ -3711,6 +3722,7 @@ function afficherPodium() {
   $("podium-sous").textContent = m.devant ? "Plus que " + fmtPts(m.devant.ecart) + " pts pour passer devant " + mascotte(m.devant.pseudo) + " " + m.devant.pseudo : (m.score > 0 ? "Tu es en tête — garde ta place !" : "Un relevé = +" + fmtPts(j.bareme.releve) + " pts");
   $("podium-pts").innerHTML = fmtPts(m.score) + "<small>pts</small>";
   b.querySelector(".pd-ic").textContent = mascotte(m.pseudo);
+  $("podium-ps-b").innerHTML = "Toi : <b>" + esc(m.pseudo) + "</b> <span class=\"crayon\">✏️</span>";
   /* Mini-piste : chaque joueur à sa place (le premier tout à droite), moi en plus gros. */
   const cs = coureurs(j), maxS = Math.max(1, ...cs.map(x => x.score)), pi = $("podium-piste");
   pi.hidden = cs.length < 2;
@@ -3733,7 +3745,7 @@ function remplirPodium() {
   $("podium-marches").innerHTML = marche(haut[1], 2) + marche(haut[0], 1) + marche(haut[2], 3);
   const d = m.detail || {};
   const elan = m.devant ? `Encore <b>${fmtPts(m.devant.ecart)} pts</b> pour passer devant ${esc(m.devant.pseudo)} : un relevé en rapporte ${fmtPts(B.releve)}, ${fmtPts(B.releve + B.rattrapage)} s'il attendait depuis ${j.seuil} jours.` : (m.score > 0 ? "Tu es en tête du classement 👑 Continue comme ça !" : "Premier relevé du mois = +" + fmtPts(B.releve) + " pts !");
-  $("podium-moi").innerHTML = `<span class="sheet-h">${esc(m.pseudo)}</span><span class="gros">${fmtPts(m.score)} <small>pts · ${rangTxt(m.rang)} sur ${m.sur}</small></span><span class="elan">${elan}</span>`
+  $("podium-moi").innerHTML = `<div class="pd-qui"><span class="pd-qui-ps"><span aria-hidden="true">${mascotte(m.pseudo)}</span> ${esc(m.pseudo)}</span><button type="button" class="pd-modif" data-modif-pseudo>✏️ Modifier</button></div><span class="gros">${fmtPts(m.score)} <small>pts · ${rangTxt(m.rang)} sur ${m.sur}</small></span><span class="elan">${elan}</span>`
     + `<div class="pd-det"><span>${d.releves || 0} relevé(s) × ${fmtPts(B.releve)}</span><b>${fmtPts((d.releves || 0) * B.releve)}</b>`
     + (d.rattrapages ? `<span>${d.rattrapages} point(s) rattrapé(s) × ${fmtPts(B.rattrapage)}</span><b>${fmtPts(d.rattrapages * B.rattrapage)}</b>` : "")
     + (d.signaux ? `<span>${d.signaux} signalement(s) × ${fmtPts(B.signal)}</span><b>${fmtPts(d.signaux * B.signal)}</b>` : "")
@@ -3823,6 +3835,15 @@ $("podium-b").addEventListener("click", ouvrirPodium);
 $("podium-x").addEventListener("click", () => { $("podium-s").hidden = true; });
 $("podium-s").addEventListener("click", e => { if (e.target.id === "podium-s") $("podium-s").hidden = true; });
 $("podium-pseudo-ok").addEventListener("click", changerPseudo);
+/* « ✏️ Modifier » (feuille) et « Toi : … ✏️ » (encart) : vont droit au champ du pseudo. */
+function allerPseudo() {
+  const bl = $("podium-pseudo-bloc"), ip = $("podium-pseudo");
+  bl.scrollIntoView({ behavior: "smooth", block: "center" });
+  bl.classList.remove("eclat"); void bl.offsetWidth; bl.classList.add("eclat");
+  setTimeout(() => { ip.focus(); ip.select(); }, 350);
+}
+$("podium-moi").addEventListener("click", e => { if (e.target.closest("[data-modif-pseudo]")) allerPseudo(); });
+$("podium-ps-b").addEventListener("click", e => { e.stopPropagation(); ouvrirPodium(); setTimeout(allerPseudo, 150); });
 $("podium-pseudo").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); changerPseudo(); } });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) chargerPodium(false); });
 window.addEventListener("online", () => chargerPodium(false));
