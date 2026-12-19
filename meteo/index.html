@@ -1518,8 +1518,9 @@ else {
 })();
 
 /* « Devenez référent » : mène à la demande de référent de l'appli de la mairie (?ouvrir=referent). */
-/* Une fois le bouton touché, ou « × », l'encart ne revient pas avant 30 jours sur cet appareil. */
-const CLE_REF_INV='pav-meteo-ref-inv';
+/* « × » : l'encart ne revient pas avant 30 jours sur cet appareil. Le bouton seul ne le range pas
+   (la demande peut ne pas aller au bout ; l'appli de la mairie sait, elle, si la personne est déjà référent). */
+const CLE_REF_INV='pav-meteo-ref-inv-x';
 function refInvMasque(){ try{ const t=Number(localStorage.getItem(CLE_REF_INV)||0); return t && Date.now()-t<30*864e5; }catch(e){ return false; } }
 function refInvRanger(){ try{ localStorage.setItem(CLE_REF_INV,String(Date.now())); }catch(e){} }
 function inviterReferent(){
@@ -1530,7 +1531,6 @@ function inviterReferent(){
     if(!/^https:\/\/[^\s"'<>?#]+$/i.test(ad)) return;
     document.getElementById('ref-btn').href=ad.replace(/\/?$/,'/')+'?ouvrir=referent';
     document.getElementById('ref-inv').hidden=false;
-    document.getElementById('ref-btn').addEventListener('click',refInvRanger);
     document.getElementById('ref-x').addEventListener('click',()=>{ refInvRanger(); document.getElementById('ref-inv').hidden=true; });
   }).catch(()=>{});
 }
