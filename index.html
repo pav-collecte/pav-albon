@@ -118,7 +118,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 border-radius: 999px; padding: 5px 11px; font-family: var(--font-label); text-transform: uppercase; letter-spacing: .05em;
 font-size: .78rem; font-weight: 600; min-height: 34px; }
 .mode-b.admin { background: #1F3A2E; border-color: #1F3A2E; color: #fff; }
-.ver { margin: 4px 0 0; text-align: center; font-family: var(--font-mono); font-size: .72rem; color: var(--muted); }
+.ver { margin: 10px 0 0; text-align: center; font-family: var(--font-mono); font-size: .8rem; color: var(--muted); min-height: 1.2em; }
 .bar-d { display: flex; align-items: center; gap: 10px; flex: none; }
 .bar-in { position: relative; }
 .mode-w { position: relative; display: inline-flex; }
@@ -1995,11 +1995,11 @@ l'appareil : au rechargement, on le rouvre et on prévient l'agent. */
 let siteCamera = null;
 /* Bouton flottant : même geste que le grand bouton (appareil photo, ou liste sans point).
    Affiché quand le grand bouton n'est plus à l'écran, et masqué sous les fenêtres. */
-let shootVisible = true;
+let shootVisible = true, basVisible = false;   // basVisible : bas de page (version) à l'écran → bouton flottant masqué (20/12)
 function majFab() {
   const f = $("shoot-fab"), sh = $("shoot");
   const voile = document.querySelector(".sheet:not([hidden]), .loupe:not([hidden]), .pd-course");
-  const montrer = !shootVisible && !voile && !sh.hidden && sh.offsetParent !== null;
+  const montrer = !shootVisible && !basVisible && !voile && !sh.hidden && sh.offsetParent !== null;
   f.hidden = !montrer; document.body.classList.toggle("fab-on", montrer);
   if (montrer) {
     const lbl = courant ? "Photo · " + courant.nom : $("shoot-lbl").textContent;
@@ -2011,6 +2011,8 @@ function majFab() {
 }
 if ("IntersectionObserver" in window) {
   new IntersectionObserver(es => { shootVisible = es[es.length - 1].isIntersecting; majFab(); }, { threshold: 0.35 }).observe($("shoot"));
+  // Arrivé tout en bas (version, « Réinstaller ») : le bouton flottant s'efface pour tout laisser lisible (20/12, sixtine).
+  new IntersectionObserver(es => { basVisible = es[es.length - 1].isIntersecting; majFab(); }, { threshold: 0 }).observe($("ver"));
   let fabRaf = 0;
   new MutationObserver(() => { if (!fabRaf) fabRaf = requestAnimationFrame(() => { fabRaf = 0; majFab(); }); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["hidden", "disabled", "class"], childList: true });
 }
