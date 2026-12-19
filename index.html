@@ -2614,7 +2614,15 @@ let envoiArme = false;
 try { envoiArme = localStorage.getItem("pav-arme") === "1"; } catch {}
 const armer = v => { envoiArme = v; try { localStorage.setItem("pav-arme", v ? "1" : "0"); } catch {} };
 
+/* Un seul envoi à la fois pour tout le téléphone (20/12) : Collecte ouverte à la fois en appli installée et dans un onglet
+   partage la même file de photos ; sans ce verrou commun, chacune envoyait la même photo. */
 async function vider() {
+  if (navigator.locks && navigator.locks.request) {
+    return navigator.locks.request("pav-envoi", { ifAvailable: true }, async verrou => { if (!verrou) { majFile(); return; } await viderSeul(); });
+  }
+  return viderSeul();
+}
+async function viderSeul() {
   if (!envoiArme) { majFile(); return; }
   if (!ENDPOINT || envoiEnCours || !navigator.onLine) { majFile(); return; }
   if (!CODE) {
