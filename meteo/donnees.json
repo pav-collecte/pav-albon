@@ -1,7 +1,7 @@
 {
  "commune": "Albon",
  "departement": "26",
- "maj": "2026-12-20T08:45:41Z",
+ "maj": "2026-12-20T09:45:39Z",
  "source": "classeur des relevés de Albon",
  "referentiel": [
   {
@@ -7163,6 +7163,26 @@
    "cause": "",
    "confiance": 0.6,
    "texte": "Gros plan sur le dôme et l'ouverture ronde d'une colonne à verre verte : l'ouverture paraît sombre et vide, aucun déchet posé dessus ni au sol visible, mais l'intérieur n'est pas visible et le cadrage serré limite le jugement.",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": ""
+  },
+  {
+   "uuid": "8aae54c6-a5d7-42b1-8c0b-015e0af5875b",
+   "ts": "2026-12-20T09:40:20.070Z",
+   "site": "ALB-03",
+   "flux": "emballages",
+   "photo": "1CB4XStPBKxgKw1MsZGno-EG9qH7KgXci",
+   "inaccessible": false,
+   "vues": 2,
+   "dessus": 0,
+   "bloquees": 1,
+   "pleines": 0,
+   "depotSol": true,
+   "sacs": 3,
+   "cause": "incivilite",
+   "confiance": 0.6,
+   "texte": "Deux colonnes vertes à autocollant emballages ; celle de droite montre des cartons/boîtes qui affleurent dans l'ouverture (bloquée), celle de gauche a une ouverture sombre ; au sol entre elles : un sac noir, une boîte et un carton aplati.",
    "personneVisible": false,
    "plaqueLisible": false,
    "agent": ""
