@@ -1,46 +1,46 @@
 {
   "_": "Généré par n8n depuis l’onglet Parametres du classeur de la commune. Ne pas modifier ici : ce serait écrasé.",
-  "commune": {
-    "nom": "Albon",
-    "departement": "26",
-    "prefixeCode": "ALB",
-    "logo": "logo.png",
-    "logoDrive": "https://drive.google.com/file/d/1Uo6FY2nyFE-wqvgZP69ZCrJ_ZCJj7c3U/view?usp=drive_link"
-  },
   "adresses": {
     "application": "https://collecte.mairie-albon.fr/",
     "meteo": "https://collecte.mairie-albon.fr/meteo/",
     "referentiel": "meteo/donnees.json"
   },
-  "terrain": {
-    "rayonM": 100,
-    "precisionMaxM": 30,
-    "alerteJours": 2,
-    "alerteMailJours": "7",
-    "vuePoints": "tous"
-  },
-  "mentions": {
-    "source": "classeur « PAV Albon — relevés points de collecte », feuilles Référentiel et Observations"
-  },
-  "depot": {
-    "endpoint": "https://n8n.srv1040760.hstgr.cloud/webhook/pav-photo"
-  },
-  "photos": {
-    "hebergeur": "google-drive",
-    "vue": "https://drive.google.com/file/d/{id}/view",
-    "vignette": "https://drive.google.com/thumbnail?id={id}&sz=w{largeur}"
+  "alertes": {
+    "rappelJours": "3"
   },
   "apparence": {
     "couleurCadre": "#e8b000"
   },
-  "podium": {
-    "actif": "oui"
-  },
-  "alertes": {
-    "rappelJours": "3"
+  "commune": {
+    "departement": "26",
+    "logo": "logo.png",
+    "logoDrive": "https://drive.google.com/file/d/1Uo6FY2nyFE-wqvgZP69ZCrJ_ZCJj7c3U/view?usp=drive_link",
+    "nom": "Albon",
+    "prefixeCode": "ALB"
   },
   "course": {
     "jours": "7"
+  },
+  "depot": {
+    "endpoint": "https://n8n.srv1040760.hstgr.cloud/webhook/pav-photo"
+  },
+  "mentions": {
+    "source": "classeur « PAV Albon — relevés points de collecte », feuilles Référentiel et Observations"
+  },
+  "photos": {
+    "hebergeur": "google-drive",
+    "vignette": "https://drive.google.com/thumbnail?id={id}&sz=w{largeur}",
+    "vue": "https://drive.google.com/file/d/{id}/view"
+  },
+  "podium": {
+    "actif": "oui"
+  },
+  "terrain": {
+    "alerteJours": 2,
+    "alerteMailJours": "7",
+    "precisionMaxM": 30,
+    "rayonM": 100,
+    "vuePoints": "tous"
   },
   "meteo": {
     "seuilGrandeVille": 200
