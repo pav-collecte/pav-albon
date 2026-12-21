@@ -1,7 +1,7 @@
 {
  "commune": "Albon",
  "departement": "26",
- "maj": "2026-12-21T10:45:39Z",
+ "maj": "2026-12-21T11:00:39Z",
  "source": "classeur des relevés de Albon",
  "referentiel": [
   {
@@ -7403,6 +7403,26 @@
    "cause": "",
    "confiance": 0.65,
    "texte": "Signalé propre par l'agent. Trois colonnes semi-enterrées à dôme gris (pictogramme de sac sur les plaques, flux déduit de la couleur et du pictogramme), fermées, sans déchet posé dessus ni sac au sol ; seules des feuilles mortes jonchent le sol mouillé. Intérieur non visible.",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": ""
+  },
+  {
+   "uuid": "dbe3b2bd-7500-4ae7-8fe7-d1030177e174",
+   "ts": "2026-12-21T10:56:52.156Z",
+   "site": "ALB-04",
+   "flux": "ordures_menageres",
+   "photo": "1ETWQertjSazsjkEGjAEPCpjiJ2hnXx71",
+   "inaccessible": false,
+   "vues": 3,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 0,
+   "depotSol": false,
+   "sacs": 0,
+   "cause": "",
+   "confiance": 0.82,
+   "texte": "Signalé propre par l'agent. Trois cuves semi-enterrées à dôme gris avec pictogramme sac, aucun déchet posé sur les couvercles ni visible dans les ouvertures ; seuls quelques petits détritus épars au sol, aucun sac.",
    "personneVisible": false,
    "plaqueLisible": false,
    "agent": ""
