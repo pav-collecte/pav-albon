@@ -1,7 +1,7 @@
 {
  "commune": "Albon",
  "departement": "26",
- "maj": "2026-12-21T17:30:38Z",
+ "maj": "2026-12-21T17:45:39Z",
  "source": "classeur des relevés de Albon",
  "referentiel": [
   {
@@ -202,38 +202,6 @@
    "lat": 45.244392,
    "lon": 4.844269,
    "flux": "verre",
-   "nbUnites": 1
-  },
-  {
-   "site": "ALB-09",
-   "nom": "Test10",
-   "lat": 45.244408,
-   "lon": 4.844256,
-   "flux": "verre",
-   "nbUnites": 2
-  },
-  {
-   "site": "ALB-09",
-   "nom": "Test10",
-   "lat": 45.244408,
-   "lon": 4.844256,
-   "flux": "ordures_menageres",
-   "nbUnites": 1
-  },
-  {
-   "site": "ALB-09",
-   "nom": "Test10",
-   "lat": 45.244408,
-   "lon": 4.844256,
-   "flux": "emballages",
-   "nbUnites": 1
-  },
-  {
-   "site": "ALB-09",
-   "nom": "Test10",
-   "lat": 45.244408,
-   "lon": 4.844256,
-   "flux": "carton",
    "nbUnites": 1
   }
  ],
