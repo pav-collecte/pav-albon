@@ -1,7 +1,7 @@
 {
  "commune": "Albon",
  "departement": "26",
- "maj": "2026-12-21T11:00:39Z",
+ "maj": "2026-12-21T14:30:39Z",
  "source": "classeur des relevés de Albon",
  "referentiel": [
   {
@@ -202,6 +202,14 @@
    "lat": 45.249859,
    "lon": 4.865426,
    "flux": "carton",
+   "nbUnites": 1
+  },
+  {
+   "site": "ALB-10",
+   "nom": "Test 3",
+   "lat": 45.244392,
+   "lon": 4.844269,
+   "flux": "verre",
    "nbUnites": 1
   }
  ],
