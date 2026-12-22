@@ -1,7 +1,7 @@
 {
  "commune": "Albon",
  "departement": "26",
- "maj": "2026-12-22T07:45:38Z",
+ "maj": "2026-12-22T09:30:38Z",
  "source": "classeur des relevés de Albon",
  "referentiel": [
   {
@@ -7610,6 +7610,46 @@
    "personneVisible": false,
    "plaqueLisible": false,
    "agent": ""
+  },
+  {
+   "uuid": "fe5dd9e6-8379-4c4c-84d6-d2df7910e5d3",
+   "ts": "2026-12-22T09:28:17.912Z",
+   "site": "ALB-01",
+   "flux": "ordures_menageres",
+   "photo": "1zwRb4ktZNhBYjpOtd4TKg0cRnTFZWOhd",
+   "inaccessible": false,
+   "vues": 4,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 0,
+   "depotSol": false,
+   "sacs": 0,
+   "cause": "",
+   "confiance": 0.7,
+   "texte": "Signalé propre par l'agent. Quatre colonnes semi-enterrées à dôme gris et tambour sont alignées ; aucun déchet sur les couvercles ni au sol (seulement des feuilles mortes), intérieur non visible, la quatrième colonne à gauche étant partiellement coupée par le cadre.",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": ""
+  },
+  {
+   "uuid": "b9aebe56-a2fe-4754-b560-c9285212e355",
+   "ts": "2026-12-22T09:28:54.578Z",
+   "site": "ALB-01",
+   "flux": "papier",
+   "photo": "1PDrWmGipOSNzP_oMjA_BkI0Nel8L2omE",
+   "inaccessible": false,
+   "vues": 1,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 0,
+   "depotSol": true,
+   "sacs": 1,
+   "cause": "indetermine",
+   "confiance": 0.4,
+   "texte": "Colonne grise à façade bleue (type papier), absente des postes attendus ; ouvertures sombres sans déchet visible, rien posé dessus, un carton ouvert au pied et quelques petits détritus épars. [agent : sale]",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": "sale"
   }
  ]
 }
