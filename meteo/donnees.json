@@ -1,7 +1,7 @@
 {
  "commune": "Albon",
  "departement": "26",
- "maj": "2026-12-22T09:30:38Z",
+ "maj": "2026-12-22T14:15:38Z",
  "source": "classeur des relevés de Albon",
  "referentiel": [
   {
@@ -7647,6 +7647,26 @@
    "cause": "indetermine",
    "confiance": 0.4,
    "texte": "Colonne grise à façade bleue (type papier), absente des postes attendus ; ouvertures sombres sans déchet visible, rien posé dessus, un carton ouvert au pied et quelques petits détritus épars. [agent : sale]",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": "sale"
+  },
+  {
+   "uuid": "2c8867c3-c194-4ae2-8275-8142fcdddf1b",
+   "ts": "2026-12-22T14:14:41.145Z",
+   "site": "ALB-04",
+   "flux": "ordures_menageres",
+   "photo": "1U_Ev3knY0w3k7pK3980IJGkuUrXQtjOZ",
+   "inaccessible": false,
+   "vues": 2,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 0,
+   "depotSol": true,
+   "sacs": 1,
+   "cause": "indetermine",
+   "confiance": 0.6,
+   "texte": "Deux colonnes semi-enterrées grises (étiquette ordures ménagères sur celle de droite), aucun déchet posé dessus ; un sac noir au sol entre elles et quelques petits détritus épars. [agent : sale]",
    "personneVisible": false,
    "plaqueLisible": false,
    "agent": "sale"
