@@ -1,7 +1,7 @@
 {
  "commune": "Albon",
  "departement": "26",
- "maj": "2026-12-22T14:15:38Z",
+ "maj": "2026-12-22T14:30:39Z",
  "source": "classeur des relevés de Albon",
  "referentiel": [
   {
@@ -7670,6 +7670,26 @@
    "personneVisible": false,
    "plaqueLisible": false,
    "agent": "sale"
+  },
+  {
+   "uuid": "d06fe53c-a8ab-49e8-be4a-7c52b8413ff2",
+   "ts": "2026-12-22T14:15:57.145Z",
+   "site": "ALB-04",
+   "flux": "ordures_menageres",
+   "photo": "1kvxRkqrrqXGrBdjeDGwSv0EKm-MlLsPk",
+   "inaccessible": false,
+   "vues": 2,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 0,
+   "depotSol": true,
+   "sacs": 1,
+   "cause": "indetermine",
+   "confiance": 0.6,
+   "texte": "Deux colonnes enterrées en pierre lavée à dôme gris, panneau 'Ordures ménagères' visible ; un sac noir au sol entre elles, rien posé sur les dômes (partiellement cadrés), quelques petits détritus épars.",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": ""
   }
  ]
 }
