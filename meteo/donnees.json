@@ -1,7 +1,7 @@
 {
  "commune": "Albon",
  "departement": "26",
- "maj": "2026-12-23T11:45:38Z",
+ "maj": "2026-12-23T14:15:39Z",
  "source": "classeur des relevés de Albon",
  "referentiel": [
   {
@@ -7770,6 +7770,46 @@
    "personneVisible": false,
    "plaqueLisible": false,
    "agent": ""
+  },
+  {
+   "uuid": "494d53c2-2b47-4dda-a2b8-8679dc88b702",
+   "ts": "2026-12-23T14:06:41.162Z",
+   "site": "ALB-04",
+   "flux": "ordures_menageres",
+   "photo": "10ubuE-nF0dMy05RsO4LU2HJjYFtk88Oo",
+   "inaccessible": false,
+   "vues": 3,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 1,
+   "depotSol": true,
+   "sacs": 0,
+   "cause": "incivilite",
+   "confiance": 0.8,
+   "texte": "Détritus épars seulement. Trois colonnes semi-enterrées grises à base en pierre, fermées, rien posé dessus ; seuls quelques petits détritus épars au pied de deux d'entre elles. [agent : plein] [agent : sale]",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": "plein,sale"
+  },
+  {
+   "uuid": "494d53c2-2b47-4dda-a2b8-8679dc88b702",
+   "ts": "2026-12-23T14:06:41.162Z",
+   "site": "ALB-04",
+   "flux": "verre",
+   "photo": "10ubuE-nF0dMy05RsO4LU2HJjYFtk88Oo",
+   "inaccessible": false,
+   "vues": 1,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 0,
+   "depotSol": false,
+   "sacs": 0,
+   "cause": "",
+   "confiance": 0.75,
+   "texte": "Une colonne verte à ouvertures rondes sur le dessus, rien posé dessus ni sac au pied ; quelques petits débris épars seulement ; un second conteneur vert à droite est coupé par le cadre, son ouverture n'est pas visible donc non compté. [agent : sale]",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": "sale"
   }
  ]
 }
