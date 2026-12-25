@@ -1,7 +1,7 @@
 {
  "commune": "Albon",
  "departement": "26",
- "maj": "2026-12-24T11:15:38Z",
+ "maj": "2026-12-25T11:00:39Z",
  "source": "classeur des relevés de Albon",
  "referentiel": [
   {
@@ -7950,6 +7950,46 @@
    "personneVisible": false,
    "plaqueLisible": false,
    "agent": ""
+  },
+  {
+   "uuid": "04eff2de-d844-4d98-a025-f8369663d547",
+   "ts": "2026-12-25T10:56:58.338Z",
+   "site": "ALB-04",
+   "flux": "ordures_menageres",
+   "photo": "1Sd91r_SK6moK6EFjhnyU4W1MRWoE2VUg",
+   "inaccessible": false,
+   "vues": 2,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 1,
+   "depotSol": true,
+   "sacs": 4,
+   "cause": "indetermine",
+   "confiance": 0.6,
+   "texte": "Deux colonnes enterrées grises à dôme en pierre avec l'étiquette ordures ménagères, rien posé dessus ; au pied, sacs noirs, cartons, polystyrène et détritus entre les deux colonnes. [agent : plein] [agent : sale]",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": "plein,sale"
+  },
+  {
+   "uuid": "04eff2de-d844-4d98-a025-f8369663d547",
+   "ts": "2026-12-25T10:56:58.338Z",
+   "site": "ALB-04",
+   "flux": "verre",
+   "photo": "1Sd91r_SK6moK6EFjhnyU4W1MRWoE2VUg",
+   "inaccessible": false,
+   "vues": 1,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 0,
+   "depotSol": false,
+   "sacs": 0,
+   "cause": "",
+   "confiance": 0.6,
+   "texte": "Grande colonne verte à ouvertures rondes, partiellement visible à droite, rien posé dessus ni à son pied immédiat ; intérieur non visible. [agent : sale]",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": "sale"
   }
  ]
 }
