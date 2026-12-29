@@ -2839,7 +2839,8 @@ $("q-annul").addEventListener("click", async () => {
   }
   /* Seules les photos que le serveur a vraiment retirées reviennent sur leurs
      points. Une photo encore en cours d'analyse (pas encore inscrite) reste
-     dans le lot : on pourra réessayer l'annulation dans un instant. */
+     dans le lot, et le bouton reste affiché : au bout de 3 minutes au plus, le
+     serveur accepte de la retirer. */
   const faites = new Set(rep && Array.isArray(rep.uuids) ? rep.uuids : items.map(x => x.uuid));
   const rendues = items.filter(x => faites.has(x.uuid)), restent = items.filter(x => !faites.has(x.uuid));
   armer(false);
@@ -2856,13 +2857,14 @@ $("q-annul").addEventListener("click", async () => {
   sauverPleins();
   await cfgPut(CLE_DERNIER, restent.length ? Object.assign({}, DERNIER, { items: restent }) : null);
   const ret = rendues.length;
-  dernierEtat = ret ? `Envoi annulé : ${ret} photo${ret > 1 ? "s" : ""} retirée${ret > 1 ? "s" : ""} du serveur` : "Rien à retirer pour l'instant — réessaie dans une minute";
+  dernierEtat = ret ? `Envoi annulé : ${ret} photo${ret > 1 ? "s" : ""} retirée${ret > 1 ? "s" : ""} du serveur` : "Pas encore annulé : photo en cours d'analyse, réessaie dans 3 minutes";
   await rechargerVignettes();
   rendre(); majFile();
-  $("flash-t").textContent = "Envoi annulé";
+  /* « Annulé » seulement si tout est retiré ; sinon le bouton reste et on le dit. */
+  $("flash-t").textContent = !restent.length ? "Envoi annulé" : ret ? "Envoi annulé en partie" : "Pas encore annulé";
   const pts = new Set(rendues.map(x => x.site_code)).size;
   $("flash-s").textContent = (ret ? `${ret} photo${ret > 1 ? "s" : ""} de retour sur ${pts} point${pts > 1 ? "s" : ""}, en attente — rien ne repart sans « Envoyer »` : "")
-    + (restent.length ? `${ret ? " · " : ""}${restent.length} encore en cours d'analyse sur le serveur : réessaie l'annulation dans une minute` : "");
+    + (restent.length ? `${ret ? " · " : ""}${restent.length} photo${restent.length > 1 ? "s" : ""} encore en cours d'analyse sur le serveur : attends 3 minutes, puis touche de nouveau « Annuler le dernier envoi »` : "");
   $("flash").hidden = false;
 });
 window.addEventListener("online", majAnnul);
