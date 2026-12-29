@@ -22,7 +22,7 @@
     "jours": "7"
   },
   "depot": {
-    "endpoint": "https://n8n.srv1040760.hstgr.cloud/webhook/pav-photo"
+    "endpoint": "https://serveur.mairie-albon.fr/webhook/pav-photo"
   },
   "mentions": {
     "source": "classeur « PAV Albon — relevés points de collecte », feuilles Référentiel et Observations"
