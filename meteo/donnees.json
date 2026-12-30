@@ -1,7 +1,7 @@
 {
  "commune": "Albon",
  "departement": "26",
- "maj": "2026-12-30T14:00:12Z",
+ "maj": "2026-12-30T14:45:11Z",
  "source": "classeur des relevés de Albon",
  "referentiel": [
   {
@@ -7452,6 +7452,26 @@
    "agent": ""
   },
   {
+   "uuid": "502d18ec-e046-46aa-a798-844c526c75aa",
+   "ts": "2026-12-21T10:57:02.953Z",
+   "site": "ALB-04",
+   "flux": "ordures_menageres",
+   "photo": "16Kbkkhzy1wuSUhyf__UoepN-iWmfkrVj",
+   "inaccessible": false,
+   "vues": 3,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 0,
+   "depotSol": false,
+   "sacs": 0,
+   "cause": "",
+   "confiance": 0.7,
+   "texte": "Signalé propre par l'agent. Trois colonnes semi-enterrées à dôme gris, trappes fermées, aucun déchet posé dessus ni sac au sol ; seulement quelques petits détritus épars au pied, intérieur non visible.",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": ""
+  },
+  {
    "uuid": "31e7668f-2d32-4631-8522-4b6e223d2f6d",
    "ts": "2026-12-22T07:32:10.085Z",
    "site": "ALB-03",
@@ -8750,6 +8770,26 @@
    "personneVisible": false,
    "plaqueLisible": false,
    "agent": "sale"
+  },
+  {
+   "uuid": "96f110dc-5dcb-41a2-8f92-c55616cc4a15",
+   "ts": "2026-12-30T14:35:25.086Z",
+   "site": "ALB-04",
+   "flux": "ordures_menageres",
+   "photo": "16aNQXt0K3Hqp1D9D8K4n62RW9Mw6KIbb",
+   "inaccessible": false,
+   "vues": 3,
+   "dessus": 0,
+   "bloquees": 0,
+   "pleines": 0,
+   "depotSol": false,
+   "sacs": 0,
+   "cause": "",
+   "confiance": 0.75,
+   "texte": "Signalé propre par l'agent. Trois colonnes semi-enterrées à dôme gris avec autocollant sac d'ordures, aucun déchet posé dessus ni sac au sol ; seuls quelques petits détritus épars au sol, intérieur non visible.",
+   "personneVisible": false,
+   "plaqueLisible": false,
+   "agent": ""
   }
  ]
 }
