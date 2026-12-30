@@ -903,15 +903,25 @@ function rendu(){
       :pers?'une personne y est reconnaissable':'une plaque d\'immatriculation y est lisible';
     return '<div class="sansphoto">Photo du dernier relevé non publiée : '+quoi+'. Le constat compte bien dans la note ; l\'image reste privée.</div>';
   }
-  /* La photo qui justifie la note : celle du flux le plus dégradé du dernier
-     passage. Rien si elle porte une personne ou une plaque lisible — le relevé
-     compte dans la note, c'est l'image qui ne se publie pas. */
+  const dernierPassage={}; passagesParSite(obs).forEach(x=>{ dernierPassage[x.site]=x.lots[x.lots.length-1]; });
+  /* La photo de la carte : prise dans le dernier passage (le dernier envoi), et
+     s'il compte plusieurs photos, la moins bien notée ; à note égale, la plus
+     récente. Règle de LAURENT, 31/12. Une photo où une personne ou une plaque est
+     reconnaissable n'est jamais montrée : elle compte seulement dans la note.
+     Un flux non revu à ce passage garde son constat, daté, mais pas sa photo. */
+  const fluxAncien=(s,f)=>{ const p=dernierPassage[s.site]; return !!(p&&f.ts&&!p.obs.some(o=>o.flux===f.flux)); };
   function preuve(s){
-    const avecPhoto=s.flux.filter(f=>f.photo);
-    if(!avecPhoto.length) return raisonSansPhoto(s);
-    const f=avecPhoto.slice().sort((a,b)=>((b.sc?b.sc.total:-1)-(a.sc?a.sc.total:-1)))[0];
-    if(!f.publiable) return '<div class="sansphoto">Photo non publiée : une personne ou une plaque y est reconnaissable.</div>';
-    const n=new Set(s.flux.filter(x=>x.photo).map(x=>x.photo)).size;
+    const lignes=((dernierPassage[s.site]||{}).obs||[]).filter(o=>o.photo);
+    if(!lignes.length) return raisonSansPhoto(s);
+    const f=[...new Set(lignes.map(o=>o.photo))].map(id=>{
+      const l=lignes.filter(o=>o.photo===id), np=notePhotoAvec(REF,obs,id);
+      const pireFlux=np&&np.flux.slice().sort((a,b)=>b.total-a.total)[0];
+      return {photo:id,ts:l[0].ts,flux:pireFlux?pireFlux.flux:l[0].flux,pts:np?np.pts:-1,pire:pireFlux?pireFlux.total:-1,
+        prive:l.some(o=>o.personneVisible||o.plaqueLisible)};
+    }).filter(p=>!p.prive).sort((a,b)=>(b.pts-a.pts)||(b.pire-a.pire)||(new Date(b.ts)-new Date(a.ts)))[0];
+    if(!f) return '<div class="sansphoto">Photo non publiée : une personne ou une plaque y est reconnaissable.</div>';
+    const jour=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'});
+    const n=new Set(obs.filter(o=>o.site===s.site&&o.photo&&!o.personneVisible&&!o.plaqueLisible&&jour(o.ts)===jour(f.ts)).map(o=>o.photo)).size;
     return '<figure class="preuve">'
       +'<a href="'+urlVignette(f.photo,1600)+'" target="_blank" rel="noopener" '
       +'title="'+esc((FLUX_LABEL[f.flux]||f.flux)+' — '+(f.ts?dateFR(f.ts):''))+'">'
@@ -1058,7 +1068,7 @@ function carteIlot(s){
           +'<span style="display:inline-flex;align-items:center;gap:6px">'
             +(f.sc?'<span class="fscore" style="background:var('+f.sc.L.var+')" title="Bac-Score '+f.sc.L.l+' · '+f.sc.total+' points">'+f.sc.L.l+'</span>':'')
             +'<span class="pill '+fn.cls+'">'+fn.lab+'</span></span>'
-          +'<span class="fdetail">'+esc(f.detail)+'</span>'
+          +'<span class="fdetail">'+esc(f.detail)+(fluxAncien(s,f)&&!f.nonVisible?' · <b>constat du '+esc(dateFR(f.ts))+'</b>, pas revu depuis':'')+'</span>'
         +'</div>';
       }).join('')+'</div>'
     +dOuVient(s)
