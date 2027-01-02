@@ -168,18 +168,23 @@ async function appeler(action, champs) {
   return j;
 }
 
+/* 01/01/2027 : le serveur ne garde plus que l'empreinte d'un code (« SHA256:… »), qui désigne la personne. Un code n'est lisible qu'à la création.
+   Ancien serveur (codes encore lisibles) : comme avant. */
+let MOI = "";
+const empreinte = c => /^SHA256:/.test(String(c || ""));
+async function maCle() { try { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(CODE.trim().toUpperCase())); return "SHA256:" + [...new Uint8Array(h)].map(o => o.toString(16).padStart(2, "0")).join("").toUpperCase(); } catch { return ""; } }
 function rendreListe() {
   const box = $("liste");
   if (!AGENTS.length) { box.innerHTML = `<p class="vide">Aucun agent pour l'instant.</p>`; return; }
   box.innerHTML = AGENTS.map(a => {
-    const moi = a.code === CODE;
+    const moi = a.code === CODE || (!!MOI && a.code === MOI);
     return `<div class="agent${a.actif ? "" : " inactif"}">`
       + `<div class="l1"><span class="nom">${esc(a.nom || "(sans nom)")}${moi ? " (toi)" : ""}</span>`
       + (a.role === "admin" ? `<span class="badge admin">Admin</span>` : `<span class="badge">Agent</span>`)
       + (a.actif ? "" : `<span class="badge off">Désactivé</span>`) + `</div>`
-      + `<div class="code"><span data-code="${esc(a.code)}">${esc(a.code.slice(0, a.code.indexOf("-") + 1))}••••••</span>`
+      + (empreinte(a.code) ? `<div class="code"><span class="sous">🔒 Code connu de la personne seulement. Perdu ? La mairie en crée un nouveau (« Gérer l'équipe »).</span></div>` : `<div class="code"><span data-code="${esc(a.code)}">${esc(a.code.slice(0, a.code.indexOf("-") + 1))}••••••</span>`
       + `<button type="button" data-voir="${esc(a.code)}">Afficher</button>`
-      + (a.actif ? `<button type="button" data-qr="${esc(a.code)}">QR d'accès</button>` : "") + `</div>`
+      + (a.actif ? `<button type="button" data-qr="${esc(a.code)}">QR d'accès</button>` : "") + `</div>`)
       + `<div data-remise="${esc(a.code)}"></div>`
       + (moi ? "" : `<div class="actions">`
         + `<button type="button" data-actif="${esc(a.code)}" data-v="${a.actif ? "non" : "oui"}">${a.actif ? "Désactiver" : "Réactiver"}</button>`
@@ -199,7 +204,7 @@ async function charger() {
   $("liste-c").hidden = false;
   dire("liste-msg", "");
   try {
-    const j = await appeler("agents_liste");
+    const j = await appeler("agents_liste"); MOI = await maCle();
     AGENTS = j.agents || [];
     $("acces").hidden = true; $("ajout").hidden = false;
     rendreListe();
@@ -231,7 +236,7 @@ function montrerRemise(n, box) {
     + `<div class="qr"><svg role="img" aria-label="QR code d'accès de ${esc(n.nom || "")}"></svg></div>`
     + `<div class="sous">L'agent scanne ce QR avec l'appareil photo de son téléphone : l'appli s'ouvre avec son code déjà enregistré.</div>`
     + `<div class="gros">${esc(n.code || "")}</div>`
-    + `<div class="sous">Code à saisir à la main si besoin. À remettre en main propre : ce QR vaut accès.</div>`
+    + `<div class="sous">Code à saisir à la main si besoin. À remettre en main propre, maintenant : ce QR vaut accès, et le code ne sera plus affiché ensuite.</div>`
     + `<div class="actions"><button type="button" data-r="copier">Copier le lien</button>`
     + (navigator.share ? `<button type="button" data-r="envoyer">Envoyer…</button>` : "")
     + `<button type="button" data-r="fermer">Fermer</button></div></div>`;
